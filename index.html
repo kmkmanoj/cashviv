@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CashViv - Earn Money Online</title>
+    
+    <!-- Montag Ad SDK -->
+    <script src='//libtl.com/sdk.js' data-zone='9812037' data-sdk='show_9812037'></script>
+    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    
+    <!-- UI Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+            --warning: #f72585;
+        }
+        
+        body { font-family: 'Inter', sans-serif; background-color: #f5f7ff; color: var(--dark); }
+        .dark-bg { background-color: var(--dark); }
+        .card-bg { background-color: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .border-accent { border-color: var(--accent); }
+        .text-accent { color: var(--accent); }
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .btn, .btn-primary, .btn-outline-primary { transition: all 0.2s ease-in-out; transform: scale(1); }
+        .btn:active, .btn-primary:active, .btn-outline-primary:active { transform: scale(0.95); }
+        .btn-primary { background-color: var(--primary); color: white; font-weight: bold; }
+        .btn-primary:hover { background-color: var(--secondary); }
+        .btn-outline-primary { border: 1px solid var(--primary); color: var(--primary); }
+        .btn-outline-primary:hover { background-color: var(--primary); color: white; }
+        .input-field { background-color: white; border: 1px solid #ddd; border-radius: 8px; }
+        .main-page { display: none; }
+        .main-page.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+        .sub-page { display: none; }
+        .sub-page.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        .bottom-nav a.active { color: var(--primary); }
+        .notification-dot {
+            position: absolute; top: -2px; right: -2px; width: 10px; height: 10px;
+            background-color: var(--warning); border-radius: 50%; border: 2px solid white; display: none;
+        }
+        .timer-circle {
+            width: 60px; height: 60px; border-radius: 50%; background: white;
+            display: flex; align-items: center; justify-content: center;
+            border: 3px solid var(--primary); margin: 0 auto;
+        }
+        .scratch-card {
+            width: 100%; height: 150px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .wheel-container {
+            width: 280px; height: 280px; position: relative; margin: 0 auto;
+        }
+        .wheel { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; }
+        .wheel-item { position: absolute; width: 50%; height: 50%; transform-origin: bottom right; }
+        .wheel-button {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 60px; height: 60px; border-radius: 50%; background: var(--primary);
+            color: white; font-weight: bold; display: flex; align-items: center;
+            justify-content: center; cursor: pointer; z-index: 10;
+        }
+        .campaign-card {
+            transition: all 0.3s ease;
+        }
+        .campaign-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="max-w-md mx-auto">
+
+    <!-- App Loader -->
+    <div id="loader" class="hidden fixed inset-0 bg-white bg-opacity-75 flex items-center justify-center z-50">
+        <div class="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-primary"></div>
+    </div>
+
+    <!-- Authentication Section -->
+    <div id="auth-section" class="min-h-screen p-6 flex-col justify-center main-page active">
+        <h1 class="text-4xl font-bold text-center mb-2 text-primary">CashViv</h1>
+        <p class="text-center text-gray-600 mb-8">Continue by logging in or signing up</p>
+        <div id="auth-container">
+            <div id="login-view">
+                <input id="login-email" type="email" placeholder="Email" class="w-full p-3 rounded-lg input-field mb-4">
+                <input id="login-password" type="password" placeholder="Password" class="w-full p-3 rounded-lg input-field mb-4">
+                <button id="login-btn" class="w-full p-3 rounded-lg btn-primary mb-4">Login</button>
+                <p class="text-center text-gray-600">Don't have an account? <a href="#" id="show-signup" class="font-semibold text-primary">Sign Up</a></p>
+            </div>
+            <div id="signup-view" class="hidden">
+                <input id="signup-name" type="text" placeholder="Full Name" class="w-full p-3 rounded-lg input-field mb-4">
+                <input id="signup-email" type="email" placeholder="Email" class="w-full p-3 rounded-lg input-field mb-4">
+                <input id="signup-password" type="password" placeholder="Password" class="w-full p-3 rounded-lg input-field mb-4">
+                <input id="signup-referral" type="text" placeholder="Referral Code (Optional)" class="w-full p-3 rounded-lg input-field mb-4">
+                <button id="signup-btn" class="w-full p-3 rounded-lg btn-primary mb-4">Sign Up</button>
+                <p class="text-center text-gray-600">Already have an account? <a href="#" id="show-login" class="font-semibold text-primary">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container" class="min-h-screen flex-col main-page">
+        <header class="flex items-center justify-between p-4 sticky top-0 bg-opacity-80 backdrop-blur-md z-10 bg-white">
+            <h1 class="text-xl font-bold text-primary">CashViv</h1>
+            <div class="flex items-center space-x-4">
+                <div id="notification-bell" class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6"></i>
+                    <div id="notification-dot" class="notification-dot"></div>
+                </div>
+                <i data-lucide="user" class="w-6 h-6 cursor-pointer" onclick="navigateTo('profile-page')"></i>
+            </div>
+        </header>
+
+        <main class="flex-grow pb-16">
+            <!-- Home Page -->
+            <div id="home-page" class="p-4 space-y-6 sub-page">
+                <div class="card-bg p-4 rounded-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm">Your Balance</p>
+                        <p class="text-3xl font-bold text-primary"><span id="coin-balance">0</span> Coins</p>
+                        <p class="text-sm text-gray-600 mt-1">₹<span id="cash-balance">0.00</span></p>
+                    </div>
+                    <button id="home-withdraw-btn" class="bg-primary text-white font-semibold px-6 py-2 rounded-lg">Withdraw</button>
+                </div>
+                
+                <!-- Daily Check-in -->
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Daily Check-in</h2>
+                    <div class="card-bg p-4 rounded-lg flex justify-between items-center">
+                        <div>
+                            <p class="text-sm text-gray-600">Day <span id="checkin-day">1</span>/7</p>
+                            <p class="font-semibold text-primary"><span id="checkin-reward">10</span> Coins Reward</p>
+                        </div>
+                        <button id="checkin-btn" class="btn-primary px-4 py-2 rounded-lg">Check-in</button>
+                    </div>
+                </section>
+                
+                <!-- Watch Videos -->
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Watch Videos</h2>
+                    <div id="video-ads-container" class="space-y-3">
+                        <!-- Videos will be loaded here -->
+                    </div>
+                </section>
+                
+                <!-- Visit Websites -->
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">Visit Websites</h2>
+                    <div id="website-ads-container" class="space-y-3">
+                        <!-- Website ads will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Additional Earning Options -->
+                <section>
+                    <h2 class="text-lg font-semibold mb-3">More Ways to Earn</h2>
+                    <div class="space-y-3">
+                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">📱</span>
+                                <div>
+                                    <h3 class="font-semibold">App Installation</h3>
+                                    <p class="text-xs text-gray-600">Install & open apps to earn coins</p>
+                                </div>
+                            </div>
+                            <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn" onclick="showAdAndCompleteTask('appInstall')">Earn 25 Coins</button>
+                        </div>
+                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">📊</span>
+                                <div>
+                                    <h3 class="font-semibold">Quiz Challenge</h3>
+                                    <p class="text-xs text-gray-600">Answer questions correctly</p>
+                                </div>
+                            </div>
+                            <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn" onclick="showAdAndCompleteTask('quiz')">Earn 30 Coins</button>
+                        </div>
+                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-3xl">📝</span>
+                                <div>
+                                    <h3 class="font-semibold">Short Survey</h3>
+                                    <p class="text-xs text-gray-600">Share your opinion</p>
+                                </div>
+                            </div>
+                            <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn" onclick="showAdAndCompleteTask('survey')">Earn 40 Coins</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Tasks Page -->
+            <div id="tasks-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center mb-4">Daily Tasks</h2>
+                
+                <!-- Spin Wheel -->
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3 text-center">Spin Wheel</h3>
+                    <div class="wheel-container">
+                        <div class="wheel" id="wheel">
+                            <!-- Wheel segments will be generated by JS -->
+                        </div>
+                        <div class="wheel-button" id="spin-button">SPIN</div>
+                    </div>
+                    <p class="text-center text-gray-600 mt-3">Spin once daily for free!</p>
+                </div>
+                
+                <!-- Scratch Card -->
+                <div class="card-bg p-4 rounded-lg mt-4">
+                    <h3 class="font-semibold mb-3 text-center">Scratch Card</h3>
+                    <div class="scratch-card" id="scratch-card">
+                        <canvas id="scratch-canvas" width="300" height="150"></canvas>
+                        <div id="scratch-result" class="hidden text-white font-bold text-xl">50 Coins!</div>
+                    </div>
+                    <p class="text-center text-gray-600 mt-3">Scratch once daily for rewards!</p>
+                </div>
+                
+                <!-- Bonus Codes -->
+                <div class="card-bg p-4 rounded-lg mt-4">
+                    <h3 class="font-semibold mb-3 text-center">Bonus Codes</h3>
+                    <input type="text" id="bonus-code-input" placeholder="Enter bonus code" class="w-full p-3 rounded-lg input-field mb-3">
+                    <button id="redeem-code-btn" class="w-full p-3 rounded-lg btn-primary">Redeem Code</button>
+                    <p class="text-center text-gray-600 mt-3">Check our social media for new codes!</p>
+                </div>
+
+                <!-- More Earning Options -->
+                <div class="card-bg p-4 rounded-lg mt-4">
+                    <h3 class="font-semibold mb-3 text-center">More Earning Options</h3>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="p-3 rounded-lg bg-purple-100 text-purple-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('socialMedia')">
+                            <span class="text-2xl">📲</span>
+                            <span class="text-xs mt-1">Social Media</span>
+                        </button>
+                        <button class="p-3 rounded-lg bg-blue-100 text-blue-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('screenshot')">
+                            <span class="text-2xl">📸</span>
+                            <span class="text-xs mt-1">Screenshot</span>
+                        </button>
+                        <button class="p-3 rounded-lg bg-green-100 text-green-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('share')">
+                            <span class="text-2xl">🔗</span>
+                            <span class="text-xs mt-1">Share App</span>
+                        </button>
+                        <button class="p-3 rounded-lg bg-yellow-100 text-yellow-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('rating')">
+                            <span class="text-2xl">⭐</span>
+                            <span class="text-xs mt-1">Rate Us</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet Page -->
+            <div id="wallet-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center text-primary">My Wallet</h2>
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Withdraw Earnings</h3>
+                    <p class="text-sm text-gray-600 mb-1">Current Balance: <span class="font-bold text-primary"><span id="wallet-coin-balance">0</span> Coins</span></p>
+                    <p class="text-sm text-gray-600 mb-1">Cash Value: <span class="font-bold text-primary">₹<span id="wallet-cash-balance">0.00</span></span></p>
+                    <p class="text-sm text-gray-600 mb-2">Minimum Withdrawal: <span id="min-withdrawal-info">5000</span> Coins (₹<span id="min-withdrawal-cash">5.00</span>)</p>
+                    <p class="text-sm text-gray-600 mb-4">Platform Fee: <span class="text-warning">20%</span> will be deducted</p>
+                    <input id="withdraw-amount" type="number" placeholder="Enter coin amount" class="w-full p-3 rounded-lg input-field mb-3">
+                    <select id="withdraw-method" class="w-full p-3 rounded-lg input-field mb-3">
+                        <option value="upi">UPI</option>
+                        <option value="paytm">Paytm</option>
+                        <option value="googlepay">Google Pay</option>
+                        <option value="phonepay">PhonePe</option>
+                    </select>
+                    <div id="payment-details-container">
+                        <input id="payment-detail-input" type="text" placeholder="Enter your UPI ID" class="w-full p-3 rounded-lg input-field mb-3">
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-3">
+                        <span>You will receive: ₹<span id="withdrawal-amount-after-fee">0.00</span></span>
+                        <span>Fee: ₹<span id="withdrawal-fee">0.00</span></span>
+                    </div>
+                    <button id="withdraw-btn" class="w-full p-3 rounded-lg btn-primary mt-3">Request Withdrawal</button>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-3">Withdrawal History</h3>
+                    <div id="withdrawal-history-list" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Advertiser Page -->
+            <div id="advertiser-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center text-primary">Advertise & Grow</h2>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Advertiser Wallet</h3>
+                    <p class="text-sm text-gray-600 mb-1">Balance: <span class="font-bold text-primary">₹<span id="ad-balance">0.00</span></span></p>
+                    <p class="text-sm text-gray-600 mb-3">Coins: <span class="font-bold text-primary"><span id="ad-coin-balance">0</span></span></p>
+                    <button id="add-funds-btn" class="w-full p-3 rounded-lg btn-primary mt-2">Add Funds</button>
+                </div>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Create Video Ad</h3>
+                    <input type="url" id="video-url" placeholder="YouTube Video URL" class="w-full p-3 rounded-lg input-field mb-3">
+                    <select id="video-duration" class="w-full p-3 rounded-lg input-field mb-3">
+                        <option value="10">10 seconds (20 coins/view)</option>
+                        <option value="30">30 seconds (50 coins/view)</option>
+                        <option value="60">60 seconds (100 coins/view)</option>
+                    </select>
+                    <input type="number" id="video-views" placeholder="Number of views" class="w-full p-3 rounded-lg input-field mb-3">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm text-gray-600">Cost per view:</span>
+                        <span class="font-semibold" id="video-cost-per-view">20 coins</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm text-gray-600">Total cost:</span>
+                        <span class="font-semibold text-primary" id="video-total-cost">0 coins</span>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-sm text-gray-600 mb-2">Payment Method:</p>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="video-payment" value="adBalance" checked class="mr-2">
+                                <span class="text-sm">Ad Balance</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="video-payment" value="mainBalance" class="mr-2">
+                                <span class="text-sm">Main Balance</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button id="create-video-ad-btn" class="w-full p-3 rounded-lg btn-primary">Create Video Ad</button>
+                </div>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Create Website Ad</h3>
+                    <input type="url" id="website-url" placeholder="Website URL" class="w-full p-3 rounded-lg input-field mb-3">
+                    <select id="website-duration" class="w-full p-3 rounded-lg input-field mb-3">
+                        <option value="10">10 seconds (20 coins/visit)</option>
+                        <option value="30">30 seconds (50 coins/visit)</option>
+                        <option value="60">60 seconds (100 coins/visit)</option>
+                    </select>
+                    <input type="number" id="website-visits" placeholder="Number of visits" class="w-full p-3 rounded-lg input-field mb-3">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm text-gray-600">Cost per visit:</span>
+                        <span class="font-semibold" id="website-cost-per-visit">20 coins</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-sm text-gray-600">Total cost:</span>
+                        <span class="font-semibold text-primary" id="website-total-cost">0 coins</span>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-sm text-gray-600 mb-2">Payment Method:</p>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="website-payment" value="adBalance" checked class="mr-2">
+                                <span class="text-sm">Ad Balance</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="website-payment" value="mainBalance" class="mr-2">
+                                <span class="text-sm">Main Balance</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button id="create-website-ad-btn" class="w-full p-3 rounded-lg btn-primary">Create Website Ad</button>
+                </div>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Transaction History</h3>
+                    <button id="view-transaction-history" class="w-full p-3 rounded-lg btn-outline-primary">View Transaction History</button>
+                    <div id="transaction-history-list" class="mt-4 space-y-3 hidden">
+                        <!-- Transaction history will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Your Active Campaigns</h3>
+                    <div id="active-campaigns-list" class="space-y-3">
+                        <!-- Campaigns will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Refer Page -->
+            <div id="refer-page" class="p-4 space-y-6 sub-page">
+                 <h2 class="text-xl font-bold text-center text-primary">Refer & Earn</h2>
+                 <div class="card-bg p-6 rounded-lg text-center">
+                     <p class="text-gray-600 mb-2">Your Referral Code</p>
+                     <div class="bg-gray-100 p-3 rounded-lg flex items-center justify-center mb-4">
+                         <span id="referral-code" class="text-2xl font-bold tracking-widest text-primary">LOADING...</span>
+                         <button id="copy-code-btn" class="ml-4"><i data-lucide="copy" class="w-6 h-6 text-gray-400"></i></button>
+                     </div>
+                     <p class="text-sm text-gray-600 mb-4">Earn 500 coins for each friend who signs up!</p>
+                     <p class="text-sm text-gray-600">Share your code with friends.</p>
+                 </div>
+                 <button id="share-btn" class="w-full p-3 rounded-lg btn-primary">Share Your Code</button>
+                 
+                 <div class="card-bg p-4 rounded-lg mt-6">
+                    <h3 class="font-semibold mb-3">Referral Stats</h3>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Total Referrals:</span>
+                        <span class="font-semibold" id="total-referrals">0</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Earned from Referrals:</span>
+                        <span class="font-semibold" id="referral-earnings">0 coins</span>
+                    </div>
+                 </div>
+                 
+                 <div class="card-bg p-4 rounded-lg mt-4">
+                    <h3 class="font-semibold mb-3 text-center">Have a referral code?</h3>
+                    <input id="enter-referral-code" type="text" placeholder="Enter code here" class="w-full p-3 rounded-lg input-field mb-3">
+                    <button id="apply-referral-btn" class="w-full p-3 rounded-lg btn-outline-primary">Apply Code</button>
+                 </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="p-4 space-y-6 sub-page">
+                <h2 class="text-xl font-bold text-center mb-4 text-primary">Profile</h2>
+                <div class="flex flex-col items-center">
+                    <img src="https://placehold.co/100x100/4361ee/ffffff?text=U" class="rounded-full mb-2">
+                    <h2 id="profile-name" class="text-xl font-bold">User Name</h2>
+                    <p id="profile-email" class="text-gray-600">user@email.com</p>
+                </div>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Account Settings</h3>
+                    <input type="text" id="profile-upi" placeholder="UPI ID" class="w-full p-3 rounded-lg input-field mb-3">
+                    <button id="save-profile-btn" class="w-full p-3 rounded-lg btn-primary">Save Changes</button>
+                </div>
+                
+                <div class="card-bg p-4 rounded-lg">
+                    <h3 class="font-semibold mb-3">Referral Program</h3>
+                    <p class="text-sm text-gray-600 mb-3">Share your referral code with friends and earn 500 coins when they sign up!</p>
+                    <button onclick="navigateTo('refer-page')" class="w-full p-3 rounded-lg btn-outline-primary">Go to Referral Page</button>
+                </div>
+                
+                <button id="logout-btn" class="w-full mt-6 p-3 rounded-lg bg-warning text-white font-bold">Logout</button>
+            </div>
+            
+            <!-- Notifications Page -->
+            <div id="notifications-page" class="p-4 space-y-4 sub-page">
+                <h2 class="text-xl font-bold text-center text-primary">Notifications</h2>
+                <div id="notifications-list" class="space-y-3"></div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav fixed bottom-0 w-full max-w-md grid grid-cols-5 items-center text-center py-2 card-bg" style="box-shadow: 0 -2px 10px rgba(0,0,0,0.1);">
+            <a href="#" class="nav-link active" data-page="home-page"><i data-lucide="home" class="mx-auto w-6 h-6"></i><span class="text-xs">Home</span></a>
+            <a href="#" class="nav-link" data-page="tasks-page"><i data-lucide="star" class="mx-auto w-6 h-6"></i><span class="text-xs">Tasks</span></a>
+            <a href="#" class="nav-link" data-page="wallet-page"><i data-lucide="wallet" class="mx-auto w-6 h-6"></i><span class="text-xs">Wallet</span></a>
+            <a href="#" class="nav-link" data-page="advertiser-page"><i data-lucide="megaphone" class="mx-auto w-6 h-6"></i><span class="text-xs">Advertise</span></a>
+            <a href="#" class="nav-link" data-page="profile-page"><i data-lucide="user" class="mx-auto w-6 h-6"></i><span class="text-xs">Profile</span></a>
+        </nav>
+    </div>
+    
+    <div id="custom-alert" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg p-6 w-full max-w-sm text-center">
+            <p id="alert-message" class="mb-4"></p>
+            <button id="alert-ok-btn" class="btn-primary px-6 py-2 rounded-lg">OK</button>
+        </div>
+    </div>
+    
+    <!-- Video Watch Modal -->
+    <div id="video-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg w-full max-w-md overflow-hidden">
+            <div class="p-4 flex justify-between items-center border-b border-gray-200">
+                <h3 class="font-semibold">Watch Video</h3>
+                <button id="close-video-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-4">
+                <div class="bg-black aspect-video flex items-center justify-center mb-4">
+                    <div id="video-player"></div>
+                </div>
+                <div class="text-center mb-4">
+                    <p>Watch for <span id="video-time-required">30</span> seconds to earn <span id="video-reward-amount">10</span> coins</p>
+                    <div class="timer-circle mt-4">
+                        <span id="video-timer">30</span>
+                    </div>
+                </div>
+                <button id="start-video-btn" class="w-full p-3 rounded-lg btn-primary">Start Watching</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Website Visit Modal -->
+    <div id="website-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg w-full max-w-md overflow-hidden">
+            <div class="p-4 flex justify-between items-center border-b border-gray-200">
+                <h3 class="font-semibold">Visit Website</h3>
+                <button id="close-website-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-4">
+                <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                    <p class="text-center">Stay on this website for <span id="website-time-required">30</span> seconds to earn <span id="website-reward-amount">15</span> coins</p>
+                </div>
+                <div class="timer-circle mb-4">
+                    <span id="website-timer">30</span>
+                </div>
+                <div class="flex space-x-2">
+                    <button id="open-website-btn" class="flex-1 p-3 rounded-lg btn-primary">Open Website</button>
+                    <button id="start-website-btn" class="flex-1 p-3 rounded-lg bg-success text-white">Start Timer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="hidden fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg w-full max-w-md overflow-hidden">
+            <div class="p-4 flex justify-between items-center border-b border-gray-200">
+                <h3 class="font-semibold">Add Funds to Ad Wallet</h3>
+                <button id="close-payment-modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-4">
+                <input type="number" id="payment-amount" placeholder="Enter amount in INR" class="w-full p-3 rounded-lg input-field mb-4">
+                <button id="proceed-payment-btn" class="w-full p-3 rounded-lg btn-primary">Proceed to Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCQXi7JWyaZDDmGCiIMC9BT-9JmGBvMNuA",
+            authDomain: "cashviv.firebaseapp.com",
+            databaseURL: "https://cashviv-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cashviv",
+            storageBucket: "cashviv.firebasestorage.app",
+            messagingSenderId: "252012222699",
+            appId: "1:252012222699:web:5da6754ea8875232c506ae"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const database = firebase.database();
+        
+        // Global variables
+        let currentUser = null;
+        let userData = null;
+        let appConfig = {
+            minWithdrawal: 5000, // 5000 coins = ₹5 (1000 coins = ₹1)
+            coinValue: 0.001, // 1 coin = ₹0.001
+            platformFee: 0.2, // 20% platform fee
+            dailyAdLimit: 10,
+            checkinRewards: [10, 20, 30, 40, 50, 75, 100],
+            wheelPrizes: [10, 20, 30, 50, 100, 200, 500, 1000],
+            scratchRewards: [10, 20, 30, 40, 50, 75, 100],
+            videoAdRates: {
+                10: 20, // 10 seconds = 20 coins
+                30: 50, // 30 seconds = 50 coins
+                60: 100 // 60 seconds = 100 coins
+            },
+            websiteAdRates: {
+                10: 20, // 10 seconds = 20 coins
+                30: 50, // 30 seconds = 50 coins
+                60: 100 // 60 seconds = 100 coins
+            }
+        };
+        
+        // DOM Elements
+        const loader = document.getElementById('loader');
+        const coinBalanceEl = document.getElementById('coin-balance');
+        const cashBalanceEl = document.getElementById('cash-balance');
+        const walletCoinBalanceEl = document.getElementById('wallet-coin-balance');
+        const walletCashBalanceEl = document.getElementById('wallet-cash-balance');
+        const profileNameEl = document.getElementById('profile-name');
+        const profileEmailEl = document.getElementById('profile-email');
+        const referralCodeEl = document.getElementById('referral-code');
+        const minWithdrawalInfoEl = document.getElementById('min-withdrawal-info');
+        const minWithdrawalCashEl = document.getElementById('min-withdrawal-cash');
+        const withdrawMethodSelect = document.getElementById('withdraw-method');
+        const notificationDot = document.getElementById('notification-dot');
+        const paymentDetailsContainer = document.getElementById('payment-details-container');
+        const withdrawalAmountAfterFeeEl = document.getElementById('withdrawal-amount-after-fee');
+        const withdrawalFeeEl = document.getElementById('withdrawal-fee');
+        const totalReferralsEl = document.getElementById('total-referrals');
+        const referralEarningsEl = document.getElementById('referral-earnings');
+        const adBalanceEl = document.getElementById('ad-balance');
+        const adCoinBalanceEl = document.getElementById('ad-coin-balance');
+        
+        // Ad cost elements
+        const videoDurationSelect = document.getElementById('video-duration');
+        const videoViewsInput = document.getElementById('video-views');
+        const videoCostPerViewEl = document.getElementById('video-cost-per-view');
+        const videoTotalCostEl = document.getElementById('video-total-cost');
+        
+        const websiteDurationSelect = document.getElementById('website-duration');
+        const websiteVisitsInput = document.getElementById('website-visits');
+        const websiteCostPerVisitEl = document.getElementById('website-cost-per-visit');
+        const websiteTotalCostEl = document.getElementById('website-total-cost');
+        
+        // Payment elements
+        const paymentModal = document.getElementById('payment-modal');
+        const paymentAmountInput = document.getElementById('payment-amount');
+        const proceedPaymentBtn = document.getElementById('proceed-payment-btn');
+        const closePaymentModalBtn = document.getElementById('close-payment-modal');
+        
+        // Transaction history elements
+        const viewTransactionHistoryBtn = document.getElementById('view-transaction-history');
+        const transactionHistoryList = document.getElementById('transaction-history-list');
+        
+        // Initialize the app
+        window.onload = () => {
+            lucide.createIcons();
+            setupEventListeners();
+            showMainPage('auth-section');
+            loader.style.display = 'none';
+            auth.onAuthStateChanged(handleAuthStateChange);
+            initializeWheel();
+            initializeScratchCard();
+            
+            // Add event listeners for ad cost calculation
+            videoDurationSelect.addEventListener('change', calculateVideoAdCost);
+            videoViewsInput.addEventListener('input', calculateVideoAdCost);
+            
+            websiteDurationSelect.addEventListener('change', calculateWebsiteAdCost);
+            websiteVisitsInput.addEventListener('input', calculateWebsiteAdCost);
+        };
+        
+        // Authentication state change handler
+        async function handleAuthStateChange(user) {
+            if (user) {
+                loader.style.display = 'flex';
+                currentUser = user;
+                await fetchUserData();
+                if (userData.isBlocked) {
+                    showAlert("Your account has been blocked.");
+                    await auth.signOut();
+                    loader.style.display = 'none';
+                    return;
+                }
+                await fetchAppConfig();
+                await checkNewNotifications();
+                updateUI();
+                loadVideoAds();
+                loadWebsiteAds();
+                showMainPage('app-container');
+                navigateTo('home-page');
+                loader.style.display = 'none';
+            } else {
+                currentUser = null;
+                userData = null;
+                showMainPage('auth-section');
+            }
+        }
+        
+        // Fetch user data from Firebase
+        async function fetchUserData() {
+            if (!currentUser) return;
+            
+            try {
+                const userRef = database.ref('users/' + currentUser.uid);
+                const snapshot = await userRef.once('value');
+                
+                if (snapshot.exists()) {
+                    userData = snapshot.val();
+                } else {
+                    // Create new user data with a unique referral code
+                    const ownReferralCode = generateReferralCode();
+                    const defaultUserData = {
+                        uid: currentUser.uid,
+                        name: currentUser.email.split('@')[0],
+                        email: currentUser.email,
+                        balance: 50,
+                        referralCode: ownReferralCode,
+                        referredBy: null,
+                        lastNotificationCheck: Date.now(),
+                        createdAt: Date.now(),
+                        dailyAdCount: 0,
+                        lastAdWatchDate: new Date().toISOString().split('T')[0],
+                        isBlocked: false,
+                        checkinStreak: 0,
+                        lastCheckin: null,
+                        upiId: "",
+                        adBalance: 0,
+                        totalReferrals: 0,
+                        referralEarnings: 0,
+                        usedBonusCodes: [],
+                        spinUsed: false,
+                        scratchUsed: false,
+                        completedTasks: {},
+                        completedCampaigns: {}
+                    };
+                    
+                    await userRef.set(defaultUserData);
+                    userData = defaultUserData;
+                    
+                    // Apply referral code if provided during signup
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const refCode = urlParams.get('ref') || document.getElementById('signup-referral')?.value;
+                    if (refCode) {
+                        await applyReferralBonus(refCode);
+                    }
+                }
+            } catch (error) {
+                console.error("Error fetching user data:", error);
+                showAlert("Error loading user data.");
+            }
+        }
+        
+        // Generate a unique referral code
+        function generateReferralCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+        
+        // Fetch app configuration
+        async function fetchAppConfig() {
+            try {
+                const configRef = database.ref('config');
+                const snapshot = await configRef.once('value');
+                if (snapshot.exists()) {
+                    const configData = snapshot.val();
+                    appConfig = { ...appConfig, ...configData };
+                }
+            } catch (error) {
+                console.error("Error fetching app config:", error);
+            }
+        }
+        
+        // Update UI with user data
+        function updateUI() {
+            if (!userData) return;
+            
+            const balance = userData.balance || 0;
+            const cashValue = (balance * appConfig.coinValue).toFixed(2);
+            
+            coinBalanceEl.textContent = balance;
+            cashBalanceEl.textContent = cashValue;
+            walletCoinBalanceEl.textContent = balance;
+            walletCashBalanceEl.textContent = cashValue;
+            profileNameEl.textContent = userData.name || 'No Name';
+            profileEmailEl.textContent = userData.email || 'No Email';
+            referralCodeEl.textContent = userData.referralCode || '...';
+            
+            minWithdrawalInfoEl.textContent = appConfig.minWithdrawal;
+            minWithdrawalCashEl.textContent = (appConfig.minWithdrawal * appConfig.coinValue).toFixed(2);
+            
+            totalReferralsEl.textContent = userData.totalReferrals || 0;
+            referralEarningsEl.textContent = (userData.referralEarnings || 0) + ' coins';
+            
+            adBalanceEl.textContent = (userData.adBalance || 0).toFixed(2);
+            adCoinBalanceEl.textContent = Math.floor((userData.adBalance || 0) / appConfig.coinValue);
+            
+            // Update check-in status
+            updateCheckinStatus();
+            
+            // Update payment methods
+            updatePaymentMethods();
+            
+            // Update profile UPI field if exists
+            const profileUpiField = document.getElementById('profile-upi');
+            if (profileUpiField) {
+                profileUpiField.value = userData.upiId || '';
+            }
+        }
+        
+        // Update check-in status
+        function updateCheckinStatus() {
+            const today = new Date().toISOString().split('T')[0];
+            const lastCheckin = userData.lastCheckin ? new Date(userData.lastCheckin).toISOString().split('T')[0] : null;
+            const checkinStreak = userData.checkinStreak || 0;
+            
+            const checkinDayEl = document.getElementById('checkin-day');
+            const checkinRewardEl = document.getElementById('checkin-reward');
+            const checkinBtn = document.getElementById('checkin-btn');
+            
+            if (lastCheckin === today) {
+                checkinDayEl.textContent = "Completed";
+                checkinRewardEl.textContent = "0";
+                checkinBtn.disabled = true;
+                checkinBtn.textContent = "Already Checked-in";
+            } else {
+                const nextDay = (checkinStreak % 7) + 1;
+                const reward = appConfig.checkinRewards[nextDay - 1] || 10;
+                
+                checkinDayEl.textContent = nextDay;
+                checkinRewardEl.textContent = reward;
+                checkinBtn.disabled = false;
+                checkinBtn.textContent = "Check-in";
+            }
+        }
+        
+        // Update payment methods
+        function updatePaymentMethods() {
+            withdrawMethodSelect.innerHTML = '';
+            const methods = ["UPI", "Paytm", "Google Pay", "PhonePe"];
+            
+            methods.forEach(method => {
+                const option = document.createElement('option');
+                option.value = method.toLowerCase();
+                option.textContent = method;
+                withdrawMethodSelect.appendChild(option);
+            });
+            
+            updateDynamicPaymentFields();
+        }
+        
+        // Update dynamic payment fields based on selected method
+        function updateDynamicPaymentFields() {
+            const selectedMethod = withdrawMethodSelect.value.toLowerCase();
+            let placeholder = "Enter Details";
+            
+            if (selectedMethod.includes('upi')) placeholder = "Enter your UPI ID";
+            if (selectedMethod.includes('paytm')) placeholder = "Enter your Paytm Number";
+            if (selectedMethod.includes('google')) placeholder = "Enter your Google Pay Number";
+            if (selectedMethod.includes('phone')) placeholder = "Enter your PhonePe Number";
+            
+            paymentDetailsContainer.innerHTML = `<input id="payment-detail-input" type="text" placeholder="${placeholder}" class="w-full p-3 rounded-lg input-field" value="${userData.upiId || ''}">`;
+        }
+        
+        // Show a specific main page
+        function showMainPage(pageId) {
+            document.querySelectorAll('.main-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+        
+        // Navigate to a sub-page
+        function navigateTo(pageId) {
+            document.querySelectorAll('.sub-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active', 'text-primary');
+                if (link.dataset.page === pageId) link.classList.add('active', 'text-primary');
+            });
+            
+            // Load page-specific data
+            if (pageId === 'wallet-page') {
+                loadWithdrawalHistory();
+                updateWithdrawalCalculation();
+            } else if (pageId === 'notifications-page') {
+                loadNotifications();
+            } else if (pageId === 'advertiser-page') {
+                loadActiveCampaigns();
+                calculateVideoAdCost();
+                calculateWebsiteAdCost();
+            } else if (pageId === 'refer-page') {
+                // Update referral stats
+                totalReferralsEl.textContent = userData.totalReferrals || 0;
+                referralEarningsEl.textContent = (userData.referralEarnings || 0) + ' coins';
+            }
+        }
+        window.navigateTo = navigateTo;
+        
+        // Set up event listeners
+        function setupEventListeners() {
+            // Auth events
+            document.getElementById('show-signup').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('login-view').classList.add('hidden');
+                document.getElementById('signup-view').classList.remove('hidden');
+            });
+            
+            document.getElementById('show-login').addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('signup-view').classList.add('hidden');
+                document.getElementById('login-view').classList.remove('hidden');
+            });
+            
+            document.getElementById('signup-btn').addEventListener('click', handleSignup);
+            document.getElementById('login-btn').addEventListener('click', handleLogin);
+            document.getElementById('logout-btn').addEventListener('click', handleLogout);
+            
+            // Navigation events
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.dataset.page;
+                    navigateTo(pageId);
+                });
+            });
+            
+            document.getElementById('notification-bell').addEventListener('click', () => {
+                navigateTo('notifications-page');
+            });
+            
+            document.getElementById('home-withdraw-btn').addEventListener('click', () => navigateTo('wallet-page'));
+            
+            // Wallet events
+            document.getElementById('withdraw-amount').addEventListener('input', updateWithdrawalCalculation);
+            withdrawMethodSelect.addEventListener('change', updateDynamicPaymentFields);
+            document.getElementById('withdraw-btn').addEventListener('click', handleWithdrawal);
+            
+            // Referral events
+            document.getElementById('copy-code-btn').addEventListener('click', copyReferralCode);
+            document.getElementById('share-btn').addEventListener('click', shareReferralCode);
+            document.getElementById('apply-referral-btn').addEventListener('click', handleApplyReferralCode);
+            
+            // Profile events
+            document.getElementById('save-profile-btn').addEventListener('click', saveProfile);
+            
+            // Tasks events
+            document.getElementById('checkin-btn').addEventListener('click', handleDailyCheckin);
+            document.getElementById('spin-button').addEventListener('click', spinWheel);
+            document.getElementById('redeem-code-btn').addEventListener('click', redeemBonusCode);
+            
+            // Advertiser events
+            document.getElementById('add-funds-btn').addEventListener('click', showPaymentModal);
+            document.getElementById('create-video-ad-btn').addEventListener('click', createVideoAd);
+            document.getElementById('create-website-ad-btn').addEventListener('click', createWebsiteAd);
+            
+            // Transaction history event
+            viewTransactionHistoryBtn.addEventListener('click', toggleTransactionHistory);
+            
+            // Payment events
+            proceedPaymentBtn.addEventListener('click', initiatePayment);
+            closePaymentModalBtn.addEventListener('click', () => {
+                paymentModal.classList.add('hidden');
+            });
+            
+            // Modal events
+            document.getElementById('close-video-modal').addEventListener('click', () => {
+                document.getElementById('video-modal').classList.add('hidden');
+            });
+            
+            document.getElementById('close-website-modal').addEventListener('click', () => {
+                document.getElementById('website-modal').classList.add('hidden');
+            });
+            
+            document.getElementById('start-video-btn').addEventListener('click', startVideoAd);
+            document.getElementById('open-website-btn').addEventListener('click', openWebsite);
+            document.getElementById('start-website-btn').addEventListener('click', startWebsiteTimer);
+            
+            // Alert event
+            document.getElementById('alert-ok-btn').addEventListener('click', () => {
+                document.getElementById('custom-alert').classList.add('hidden');
+            });
+        }
+        
+        // Handle user signup
+        async function handleSignup() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const referralCode = document.getElementById('signup-referral').value;
+            
+            if (!name || !email || !password) {
+                return showAlert("Please fill all fields.");
+            }
+            
+            loader.style.display = 'flex';
+            
+            try {
+                await auth.createUserWithEmailAndPassword(email, password);
+                
+                // Save referral code to apply after user creation
+                if (referralCode) {
+                    localStorage.setItem('pendingReferral', referralCode);
+                }
+            } catch (error) {
+                showAlert(error.message);
+                loader.style.display = 'none';
+            }
+        }
+        
+        // Handle user login
+        async function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                return showAlert("Please enter email and password.");
+            }
+            
+            loader.style.display = 'flex';
+            
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+            } catch (error) {
+                showAlert(error.message);
+                loader.style.display = 'none';
+            }
+        }
+        
+        // Handle user logout
+        async function handleLogout() {
+            try {
+                await auth.signOut();
+            } catch (error) {
+                console.error("Logout error:", error);
+            }
+        }
+        
+        // Check for new notifications
+        async function checkNewNotifications() {
+            if (!userData.lastNotificationCheck) return;
+            
+            try {
+                const notificationsRef = database.ref('notifications');
+                const snapshot = await notificationsRef.orderByChild('createdAt').startAt(userData.lastNotificationCheck + 1).once('value');
+                
+                notificationDot.style.display = snapshot.exists() ? 'block' : 'none';
+            } catch (error) {
+                console.error("Error checking notifications:", error);
+            }
+        }
+        
+        // Load notifications
+        async function loadNotifications() {
+            const listEl = document.getElementById('notifications-list');
+            listEl.innerHTML = '<p class="text-gray-600">Loading...</p>';
+            notificationDot.style.display = 'none';
+            
+            try {
+                const notificationsRef = database.ref('notifications');
+                const snapshot = await notificationsRef.orderByChild('createdAt').limitToLast(20).once('value');
+                
+                if (!snapshot.exists()) {
+                    listEl.innerHTML = '<p class="text-gray-600 text-center">No notifications yet.</p>';
+                    return;
+                }
+                
+                listEl.innerHTML = '';
+                const notifications = [];
+                
+                snapshot.forEach(childSnapshot => {
+                    notifications.push(childSnapshot.val());
+                });
+                
+                notifications.reverse().forEach(notification => {
+                    const date = new Date(notification.createdAt).toLocaleDateString();
+                    listEl.innerHTML += `
+                        <div class="card-bg p-4 rounded-lg">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="font-bold">${notification.title}</h3>
+                                <p class="text-xs text-gray-600">${date}</p>
+                            </div>
+                            <p class="text-sm text-gray-600">${notification.message}</p>
+                        </div>
+                    `;
+                });
+                
+                // Update last notification check
+                await database.ref('users/' + currentUser.uid).update({
+                    lastNotificationCheck: Date.now()
+                });
+            } catch (error) {
+                console.error("Error loading notifications:", error);
+                listEl.innerHTML = '<p class="text-warning">Error loading notifications.</p>';
+            }
+        }
+        
+        // Load withdrawal history
+        async function loadWithdrawalHistory() {
+            const historyList = document.getElementById('withdrawal-history-list');
+            historyList.innerHTML = '<p class="text-gray-600">Loading history...</p>';
+            
+            try {
+                const withdrawalsRef = database.ref('withdrawals').orderByChild('userId').equalTo(currentUser.uid);
+                const snapshot = await withdrawalsRef.once('value');
+                
+                if (!snapshot.exists()) {
+                    historyList.innerHTML = '<p class="text-gray-600">You haven\'t made any withdrawals yet.</p>';
+                    return;
+                }
+                
+                historyList.innerHTML = '';
+                const withdrawals = [];
+                
+                snapshot.forEach(childSnapshot => {
+                    withdrawals.push(childSnapshot.val());
+                });
+                
+                withdrawals.sort((a, b) => b.requestedAt - a.requestedAt);
+                
+                withdrawals.forEach(request => {
+                    const status = request.status;
+                    let statusColor = 'text-yellow-500';
+                    
+                    if (status === 'approved') statusColor = 'text-green-500';
+                    else if (status === 'rejected') statusColor = 'text-red-500';
+                    
+                    const date = new Date(request.requestedAt).toLocaleDateString();
+                    const amountAfterFee = (request.amount * appConfig.coinValue * (1 - appConfig.platformFee)).toFixed(2);
+                    
+                    historyList.innerHTML += `
+                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold">${request.amount} Coins - ${request.method}</p>
+                                <p class="text-xs text-gray-600">Received: ₹${amountAfterFee}</p>
+                                <p class="text-xs text-gray-600">${date}</p>
+                            </div>
+                            <p class="font-bold ${statusColor} capitalize">${status}</p>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error("Error fetching withdrawal history: ", error);
+                historyList.innerHTML = '<p class="text-warning">Error loading withdrawal history.</p>';
+            }
+        }
+        
+        // Update withdrawal calculation
+        function updateWithdrawalCalculation() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value) || 0;
+            const cashValue = amount * appConfig.coinValue;
+            const fee = cashValue * appConfig.platformFee;
+            const amountAfterFee = cashValue - fee;
+            
+            withdrawalAmountAfterFeeEl.textContent = amountAfterFee.toFixed(2);
+            withdrawalFeeEl.textContent = fee.toFixed(2);
+        }
+        
+        // Handle withdrawal request
+        async function handleWithdrawal() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value);
+            const method = document.getElementById('withdraw-method').value;
+            const paymentDetailInput = document.getElementById('payment-detail-input');
+            const paymentDetail = paymentDetailInput ? paymentDetailInput.value.trim() : '';
+            
+            const minWithdrawal = appConfig.minWithdrawal || 5000;
+            
+            if (!amount || amount <= 0) {
+                return showAlert("Please enter a valid amount.");
+            }
+            
+            if (amount < minWithdrawal) {
+                return showAlert(`Minimum withdrawal is ${minWithdrawal} coins.`);
+            }
+            
+            if (amount > userData.balance) {
+                return showAlert("Insufficient balance.");
+            }
+            
+            if (!paymentDetail) {
+                return showAlert("Please enter payment details (UPI ID or Paytm Number).");
+            }
+            
+            try {
+                // Show ad before withdrawal
+                show_9812037().then(async () => {
+                    // Update balance
+                    await updateBalance(-amount);
+                    
+                    // Create withdrawal request
+                    const withdrawalId = database.ref().child('withdrawals').push().key;
+                    const withdrawalData = {
+                        id: withdrawalId,
+                        userId: currentUser.uid,
+                        userName: userData.name,
+                        userEmail: userData.email,
+                        amount: amount,
+                        method: method,
+                        paymentDetail: paymentDetail,
+                        status: "pending",
+                        requestedAt: Date.now()
+                    };
+                    
+                    await database.ref('withdrawals/' + withdrawalId).set(withdrawalData);
+                    
+                    showAlert("Withdrawal request submitted successfully!");
+                    document.getElementById('withdraw-amount').value = '';
+                    
+                    if (paymentDetailInput) {
+                        paymentDetailInput.value = '';
+                    }
+                    
+                    // Reload withdrawal history
+                    loadWithdrawalHistory();
+                }).catch(e => {
+                    console.error("Ad error:", e);
+                    showAlert('Ad not available. Please try again later.');
+                });
+            } catch (error) {
+                showAlert("Error submitting request: " + error.message);
+                // Revert balance update if failed
+                await updateBalance(amount);
+            }
+        }
+        
+        // Apply referral code
+        async function handleApplyReferralCode() {
+            if (userData.referredBy) {
+                return showAlert("You have already used a referral code.");
+            }
+            
+            const codeInput = document.getElementById('enter-referral-code');
+            const code = codeInput.value.trim().toUpperCase();
+            
+            if (!code) {
+                return showAlert("Please enter a code.");
+            }
+            
+            if (code === userData.referralCode) {
+                return showAlert("You cannot use your own referral code.");
+            }
+            
+            loader.style.display = 'flex';
+            await applyReferralBonus(code, true);
+            codeInput.value = '';
+            loader.style.display = 'none';
+        }
+        
+        // Apply referral bonus
+        async function applyReferralBonus(referrerCode, isManualApply = false) {
+            try {
+                const usersRef = database.ref('users');
+                const snapshot = await usersRef.orderByChild('referralCode').equalTo(referrerCode).once('value');
+                
+                if (snapshot.exists()) {
+                    const referrerData = Object.values(snapshot.val())[0];
+                    const referrerId = Object.keys(snapshot.val())[0];
+                    
+                    // Update referrer's balance and referral count
+                    await database.ref('users/' + referrerId).update({
+                        balance: (referrerData.balance || 0) + 500,
+                        totalReferrals: (referrerData.totalReferrals || 0) + 1,
+                        referralEarnings: (referrerData.referralEarnings || 0) + 500
+                    });
+                    
+                    // Update new user's referredBy field and add bonus
+                    await database.ref('users/' + currentUser.uid).update({
+                        referredBy: referrerCode,
+                        balance: (userData.balance || 0) + 300
+                    });
+                    
+                    userData.balance += 300;
+                    userData.referredBy = referrerCode;
+                    
+                    updateUI();
+                    
+                    if (isManualApply) {
+                        showAlert("Code applied successfully! You received 300 coins.");
+                    }
+                } else {
+                    if (isManualApply) {
+                        showAlert("Invalid referral code.");
+                    }
+                }
+            } catch(error) {
+                console.error("Error applying referral bonus: ", error);
+                if (isManualApply) {
+                    showAlert("Error applying referral code.");
+                }
+            }
+        }
+        
+        // Copy referral code
+        function copyReferralCode() {
+            const textToCopy = referralCodeEl.textContent;
+            const textArea = document.createElement("textarea");
+            
+            textArea.style.position = 'fixed';
+            textArea.style.top = '-100px';
+            textArea.value = textToCopy;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showAlert("Referral code copied!");
+            } catch (err) {
+                showAlert("Failed to copy code.");
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        // Share referral code
+        function shareReferralCode() {
+            const text = `Join CashViv and earn money online! Use my referral code for a bonus: ${userData.referralCode}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Join CashViv!',
+                    text: text,
+                    url: window.location.href
+                }).catch((error) => console.error("Share failed:", error));
+            } else {
+                copyReferralCode();
+                showAlert("Share feature not available. Referral code copied to clipboard instead!");
+            }
+        }
+        
+        // Save profile changes
+        async function saveProfile() {
+            const upiId = document.getElementById('profile-upi').value;
+            
+            try {
+                await database.ref('users/' + currentUser.uid).update({
+                    upiId: upiId
+                });
+                
+                userData.upiId = upiId;
+                showAlert("Profile updated successfully!");
+            } catch (error) {
+                showAlert("Error updating profile: " + error.message);
+            }
+        }
+        
+        // Handle daily check-in
+        async function handleDailyCheckin() {
+            const today = new Date().toISOString().split('T')[0];
+            const lastCheckin = userData.lastCheckin ? new Date(userData.lastCheckin).toISOString().split('T')[0] : null;
+            
+            if (lastCheckin === today) {
+                return showAlert("You have already checked in today.");
+            }
+            
+            const checkinStreak = userData.checkinStreak || 0;
+            const nextDay = (checkinStreak % 7) + 1;
+            const reward = appConfig.checkinRewards[nextDay - 1] || 10;
+            
+            try {
+                // Show ad before check-in
+                show_9812037().then(async () => {
+                    await updateBalance(reward);
+                    
+                    await database.ref('users/' + currentUser.uid).update({
+                        lastCheckin: Date.now(),
+                        checkinStreak: nextDay === 1 ? 1 : checkinStreak + 1
+                    });
+                    
+                    userData.lastCheckin = Date.now();
+                    userData.checkinStreak = nextDay === 1 ? 1 : checkinStreak + 1;
+                    
+                    updateCheckinStatus();
+                    showAlert(`Congratulations! You earned ${reward} coins.`);
+                }).catch(e => {
+                    console.error("Ad error:", e);
+                    showAlert('Ad not available. Please try again later.');
+                });
+            } catch (error) {
+                showAlert("Error checking in: " + error.message);
+            }
+        }
+        
+        // Initialize spin wheel
+        function initializeWheel() {
+            const wheel = document.getElementById('wheel');
+            const prizes = appConfig.wheelPrizes;
+            const sliceAngle = 360 / prizes.length;
+            
+            wheel.innerHTML = '';
+            
+            prizes.forEach((prize, index) => {
+                const angle = index * sliceAngle;
+                const slice = document.createElement('div');
+                
+                slice.className = 'wheel-item';
+                slice.style.transform = `rotate(${angle}deg)`;
+                slice.style.background = `hsl(${angle}, 70%, 50%)`;
+                slice.innerHTML = `<div style="transform: rotate(${sliceAngle/2}deg); text-align: center; padding-top: 10px;">${prize}</div>`;
+                
+                wheel.appendChild(slice);
+            });
+        }
+        
+        // Spin the wheel
+        async function spinWheel() {
+            if (userData.spinUsed) {
+                return showAlert("You have already used your spin today.");
+            }
+            
+            // Show ad before spin
+            show_9812037().then(async () => {
+                const spinButton = document.getElementById('spin-button');
+                spinButton.disabled = true;
+                
+                const wheel = document.getElementById('wheel');
+                const prizes = appConfig.wheelPrizes;
+                const selectedPrize = prizes[Math.floor(Math.random() * prizes.length)];
+                
+                // Calculate rotation (multiple full rotations plus the selected prize)
+                const fullRotations = 5;
+                const sliceAngle = 360 / prizes.length;
+                const prizeIndex = prizes.indexOf(selectedPrize);
+                const finalRotation = fullRotations * 360 + (360 - prizeIndex * sliceAngle);
+                
+                // Animate the wheel
+                wheel.style.transition = 'transform 5s cubic-bezier(0.3, 0.1, 0.2, 1)';
+                wheel.style.transform = `rotate(${finalRotation}deg)`;
+                
+                // Wait for animation to complete
+                setTimeout(async () => {
+                    await updateBalance(selectedPrize);
+                    
+                    await database.ref('users/' + currentUser.uid).update({
+                        spinUsed: true
+                    });
+                    
+                    userData.spinUsed = true;
+                    showAlert(`Congratulations! You won ${selectedPrize} coins.`);
+                    
+                    spinButton.disabled = false;
+                }, 5000);
+            }).catch(e => {
+                console.error("Ad error:", e);
+                showAlert('Ad not available. Please try again later.');
+            });
+        }
+        
+        // Initialize scratch card
+        function initializeScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Draw the scratch card background
+            ctx.fillStyle = '#4361ee';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '20px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('SCRATCH HERE', canvas.width / 2, canvas.height / 2);
+            
+            // Add scratch functionality
+            let isDrawing = false;
+            
+            canvas.addEventListener('mousedown', startScratching);
+            canvas.addEventListener('touchstart', startScratching);
+            
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('touchmove', scratch);
+            
+            canvas.addEventListener('mouseup', stopScratching);
+            canvas.addEventListener('touchend', stopScratching);
+            
+            function startScratching(e) {
+                if (userData.scratchUsed) return;
+                isDrawing = true;
+                scratch(e);
+            }
+            
+            function scratch(e) {
+                if (!isDrawing) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.clientX || e.touches[0].clientX) - rect.left;
+                const y = (e.clientY || e.touches[0].clientY) - rect.top;
+                
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 20, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Check if enough area is scratched
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                const pixelCount = imageData.data.length / 4;
+                let transparentCount = 0;
+                
+                for (let i = 0; i < imageData.data.length; i += 4) {
+                    if (imageData.data[i + 3] === 0) {
+                        transparentCount++;
+                    }
+                }
+                
+                const scratchedPercent = (transparentCount / pixelCount) * 100;
+                
+                if (scratchedPercent > 50) {
+                    revealScratchResult();
+                }
+            }
+            
+            function stopScratching() {
+                isDrawing = false;
+            }
+            
+            async function revealScratchResult() {
+                if (userData.scratchUsed) return;
+                
+                // Show ad before revealing scratch result
+                show_9812037().then(async () => {
+                    const reward = appConfig.scratchRewards[Math.floor(Math.random() * appConfig.scratchRewards.length)];
+                    
+                    await updateBalance(reward);
+                    
+                    await database.ref('users/' + currentUser.uid).update({
+                        scratchUsed: true
+                    });
+                    
+                    userData.scratchUsed = true;
+                    
+                    canvas.classList.add('hidden');
+                    document.getElementById('scratch-result').classList.remove('hidden');
+                    document.getElementById('scratch-result').textContent = `${reward} Coins!`;
+                    
+                    showAlert(`Congratulations! You won ${reward} coins.`);
+                }).catch(e => {
+                    console.error("Ad error:", e);
+                    showAlert('Ad not available. Please try again later.');
+                });
+            }
+        }
+        
+        // Redeem bonus code
+        async function redeemBonusCode() {
+            const codeInput = document.getElementById('bonus-code-input');
+            const code = codeInput.value.trim().toUpperCase();
+            
+            if (!code) {
+                return showAlert("Please enter a code.");
+            }
+            
+            if (userData.usedBonusCodes && userData.usedBonusCodes.includes(code)) {
+                return showAlert("You have already used this code.");
+            }
+            
+            // Show ad before redeeming code
+            show_9812037().then(async () => {
+                try {
+                    const bonusCodesRef = database.ref('bonusCodes/' + code);
+                    const snapshot = await bonusCodesRef.once('value');
+                    
+                    if (snapshot.exists()) {
+                        const bonusCode = snapshot.val();
+                        
+                        if (bonusCode.validUntil < Date.now()) {
+                            return showAlert("This code has expired.");
+                        }
+                        
+                        if (bonusCode.usageLimit && bonusCode.usageCount >= bonusCode.usageLimit) {
+                            return showAlert("This code has reached its usage limit.");
+                        }
+                        
+                        await updateBalance(bonusCode.reward);
+                        
+                        // Update code usage
+                        await bonusCodesRef.update({
+                            usageCount: (bonusCode.usageCount || 0) + 1
+                        });
+                        
+                        // Mark code as used for this user
+                        const usedCodes = userData.usedBonusCodes || [];
+                        usedCodes.push(code);
+                        
+                        await database.ref('users/' + currentUser.uid).update({
+                            usedBonusCodes: usedCodes
+                        });
+                        
+                        userData.usedBonusCodes = usedCodes;
+                        
+                        codeInput.value = '';
+                        showAlert(`Congratulations! You received ${bonusCode.reward} coins.`);
+                    } else {
+                        showAlert("Invalid bonus code.");
+                    }
+                } catch (error) {
+                    console.error("Error redeeming bonus code:", error);
+                    showAlert("Error redeeming code.");
+                }
+            }).catch(e => {
+                console.error("Ad error:", e);
+                showAlert('Ad not available. Please try again later.');
+            });
+        }
+        
+        // Calculate video ad cost
+        function calculateVideoAdCost() {
+            const duration = parseInt(videoDurationSelect.value);
+            const views = parseInt(videoViewsInput.value) || 0;
+            const costPerView = appConfig.videoAdRates[duration] || 20;
+            const totalCost = costPerView * views;
+            
+            videoCostPerViewEl.textContent = `${costPerView} coins`;
+            videoTotalCostEl.textContent = `${totalCost} coins`;
+        }
+        
+        // Calculate website ad cost
+        function calculateWebsiteAdCost() {
+            const duration = parseInt(websiteDurationSelect.value);
+            const visits = parseInt(websiteVisitsInput.value) || 0;
+            const costPerVisit = appConfig.websiteAdRates[duration] || 20;
+            const totalCost = costPerVisit * visits;
+            
+            websiteCostPerVisitEl.textContent = `${costPerVisit} coins`;
+            websiteTotalCostEl.textContent = `${totalCost} coins`;
+        }
+        
+        // Load video ads (excluding user's own campaigns and already completed today)
+        async function loadVideoAds() {
+            const container = document.getElementById('video-ads-container');
+            container.innerHTML = '<p class="text-gray-600">Loading videos...</p>';
+            
+            try {
+                const videoAdsRef = database.ref('videoAds').orderByChild('status').equalTo('active');
+                const snapshot = await videoAdsRef.limitToLast(10).once('value');
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600">No videos available at the moment.</p>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                const videoAds = [];
+                const today = new Date().toISOString().split('T')[0];
+                
+                snapshot.forEach(childSnapshot => {
+                    const ad = childSnapshot.val();
+                    // Exclude user's own campaigns and those already completed today
+                    if (ad.advertiserId !== currentUser.uid && 
+                        (!userData.completedCampaigns || !userData.completedCampaigns[ad.id] || userData.completedCampaigns[ad.id] !== today)) {
+                        videoAds.push(ad);
+                    }
+                });
+                
+                if (videoAds.length === 0) {
+                    container.innerHTML = '<p class="text-gray-600">No videos available at the moment.</p>';
+                    return;
+                }
+                
+                videoAds.forEach(ad => {
+                    const adElement = document.createElement('div');
+                    adElement.className = 'card-bg p-3 rounded-lg flex items-center justify-between campaign-card';
+                    adElement.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl">🎬</span>
+                            <div>
+                                <h3 class="font-semibold">${ad.title}</h3>
+                                <p class="text-xs text-gray-600">Earn ${ad.reward} coins</p>
+                            </div>
+                        </div>
+                        <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn watch-video-btn" data-id="${ad.id}" data-url="${ad.videoUrl}" data-time="${ad.watchTime}" data-reward="${ad.reward}">
+                            Watch
+                        </button>
+                    `;
+                    
+                    container.appendChild(adElement);
+                });
+                
+                // Add event listeners to watch buttons
+                document.querySelectorAll('.watch-video-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const adId = e.target.dataset.id;
+                        const videoUrl = e.target.dataset.url;
+                        const watchTime = e.target.dataset.time;
+                        const reward = e.target.dataset.reward;
+                        
+                        openVideoAd(adId, videoUrl, watchTime, reward);
+                    });
+                });
+            } catch (error) {
+                console.error("Error loading video ads:", error);
+                container.innerHTML = '<p class="text-warning">Error loading videos.</p>';
+            }
+        }
+        
+        // Open video ad
+        function openVideoAd(adId, videoUrl, watchTime, reward) {
+            const modal = document.getElementById('video-modal');
+            const timerEl = document.getElementById('video-timer');
+            const timeRequiredEl = document.getElementById('video-time-required');
+            const rewardAmountEl = document.getElementById('video-reward-amount');
+            
+            timeRequiredEl.textContent = watchTime;
+            rewardAmountEl.textContent = reward;
+            timerEl.textContent = watchTime;
+            
+            modal.classList.remove('hidden');
+            
+            // Store ad data for later use
+            modal.dataset.adId = adId;
+            modal.dataset.videoUrl = videoUrl;
+            modal.dataset.watchTime = watchTime;
+            modal.dataset.reward = reward;
+        }
+        
+        // Start video ad
+        function startVideoAd() {
+            const modal = document.getElementById('video-modal');
+            const adId = modal.dataset.adId;
+            const videoUrl = modal.dataset.videoUrl;
+            const watchTime = parseInt(modal.dataset.watchTime);
+            const reward = parseInt(modal.dataset.reward);
+            
+            const timerEl = document.getElementById('video-timer');
+            const startBtn = document.getElementById('start-video-btn');
+            
+            startBtn.disabled = true;
+            startBtn.textContent = 'Watching...';
+            
+            // Extract YouTube video ID
+            const videoId = videoUrl.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+            
+            if (videoId) {
+                const playerDiv = document.getElementById('video-player');
+                playerDiv.innerHTML = `
+                    <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                `;
+            }
+            
+            // Start countdown timer
+            let timeLeft = watchTime;
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    completeVideoAd(adId, reward);
+                }
+            }, 1000);
+        }
+        
+        // Complete video ad and reward user
+        async function completeVideoAd(adId, reward) {
+            try {
+                // Update user balance
+                await updateBalance(reward);
+                
+                // Update ad views count and check if campaign is complete
+                const adRef = database.ref('videoAds/' + adId);
+                const adSnapshot = await adRef.once('value');
+                const adData = adSnapshot.val();
+                
+                const newViews = (adData.views || 0) + 1;
+                const newSpent = (adData.spentBudget || 0) + (adData.budgetPerView || 0);
+                
+                let updates = {
+                    views: newViews,
+                    spentBudget: newSpent
+                };
+                
+                // Check if campaign is complete
+                if (newViews >= adData.totalViews) {
+                    updates.status = 'completed';
+                }
+                
+                await adRef.update(updates);
+                
+                // Mark this campaign as completed for today
+                const today = new Date().toISOString().split('T')[0];
+                const completedCampaigns = userData.completedCampaigns || {};
+                completedCampaigns[adId] = today;
+                
+                await database.ref('users/' + currentUser.uid).update({
+                    completedCampaigns: completedCampaigns
+                });
+                
+                userData.completedCampaigns = completedCampaigns;
+                
+                // Update user's daily ad count
+                let dailyAdCount = userData.dailyAdCount || 0;
+                
+                if (userData.lastAdWatchDate !== today) {
+                    dailyAdCount = 0;
+                }
+                
+                await database.ref('users/' + currentUser.uid).update({
+                    dailyAdCount: dailyAdCount + 1,
+                    lastAdWatchDate: today
+                });
+                
+                userData.dailyAdCount = dailyAdCount + 1;
+                userData.lastAdWatchDate = today;
+                
+                showAlert(`Congratulations! You earned ${reward} coins.`);
+                document.getElementById('video-modal').classList.add('hidden');
+            } catch (error) {
+                console.error("Error completing video ad:", error);
+                showAlert("Error completing video ad.");
+            }
+        }
+        
+        // Load website ads (excluding user's own campaigns and already completed today)
+        async function loadWebsiteAds() {
+            const container = document.getElementById('website-ads-container');
+            container.innerHTML = '<p class="text-gray-600">Loading websites...</p>';
+            
+            try {
+                const websiteAdsRef = database.ref('websiteAds').orderByChild('status').equalTo('active');
+                const snapshot = await websiteAdsRef.limitToLast(10).once('value');
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600">No websites available at the moment.</p>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                const websiteAds = [];
+                const today = new Date().toISOString().split('T')[0];
+                
+                snapshot.forEach(childSnapshot => {
+                    const ad = childSnapshot.val();
+                    // Exclude user's own campaigns and those already completed today
+                    if (ad.advertiserId !== currentUser.uid && 
+                        (!userData.completedCampaigns || !userData.completedCampaigns[ad.id] || userData.completedCampaigns[ad.id] !== today)) {
+                        websiteAds.push(ad);
+                    }
+                });
+                
+                if (websiteAds.length === 0) {
+                    container.innerHTML = '<p class="text-gray-600">No websites available at the moment.</p>';
+                    return;
+                }
+                
+                websiteAds.forEach(ad => {
+                    const adElement = document.createElement('div');
+                    adElement.className = 'card-bg p-3 rounded-lg flex items-center justify-between campaign-card';
+                    adElement.innerHTML = `
+                        <div class="flex items-center space-x-3">
+                            <span class="text-3xl">🌐</span>
+                            <div>
+                                <h3 class="font-semibold">${ad.title}</h3>
+                                <p class="text-xs text-gray-600">Earn ${ad.reward} coins</p>
+                            </div>
+                        </div>
+                        <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn visit-website-btn" data-id="${ad.id}" data-url="${ad.websiteUrl}" data-time="${ad.visitTime}" data-reward="${ad.reward}">
+                            Visit
+                        </button>
+                    `;
+                    
+                    container.appendChild(adElement);
+                });
+                
+                // Add event listeners to visit buttons
+                document.querySelectorAll('.visit-website-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const adId = e.target.dataset.id;
+                        const websiteUrl = e.target.dataset.url;
+                        const visitTime = e.target.dataset.time;
+                        const reward = e.target.dataset.reward;
+                        
+                        openWebsiteAd(adId, websiteUrl, visitTime, reward);
+                    });
+                });
+            } catch (error) {
+                console.error("Error loading website ads:", error);
+                container.innerHTML = '<p class="text-warning">Error loading websites.</p>';
+            }
+        }
+        
+        // Open website ad
+        function openWebsiteAd(adId, websiteUrl, visitTime, reward) {
+            const modal = document.getElementById('website-modal');
+            const timerEl = document.getElementById('website-timer');
+            const timeRequiredEl = document.getElementById('website-time-required');
+            const rewardAmountEl = document.getElementById('website-reward-amount');
+            
+            timeRequiredEl.textContent = visitTime;
+            rewardAmountEl.textContent = reward;
+            timerEl.textContent = visitTime;
+            
+            modal.classList.remove('hidden');
+            
+            // Store ad data for later use
+            modal.dataset.adId = adId;
+            modal.dataset.websiteUrl = websiteUrl;
+            modal.dataset.visitTime = visitTime;
+            modal.dataset.reward = reward;
+        }
+        
+        // Open website in new tab
+        function openWebsite() {
+            const websiteUrl = document.getElementById('website-modal').dataset.websiteUrl;
+            window.open(websiteUrl, '_blank');
+        }
+        
+        // Start website timer
+        function startWebsiteTimer() {
+            const modal = document.getElementById('website-modal');
+            const adId = modal.dataset.adId;
+            const visitTime = parseInt(modal.dataset.visitTime);
+            const reward = parseInt(modal.dataset.reward);
+            
+            const timerEl = document.getElementById('website-timer');
+            const startBtn = document.getElementById('start-website-btn');
+            const openBtn = document.getElementById('open-website-btn');
+            
+            startBtn.disabled = true;
+            openBtn.disabled = true;
+            startBtn.textContent = 'Counting...';
+            
+            // Start countdown timer
+            let timeLeft = visitTime;
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    completeWebsiteAd(adId, reward);
+                }
+            }, 1000);
+        }
+        
+        // Complete website ad and reward user
+        async function completeWebsiteAd(adId, reward) {
+            try {
+                // Update user balance
+                await updateBalance(reward);
+                
+                // Update ad visits count and check if campaign is complete
+                const adRef = database.ref('websiteAds/' + adId);
+                const adSnapshot = await adRef.once('value');
+                const adData = adSnapshot.val();
+                
+                const newVisits = (adData.visits || 0) + 1;
+                const newSpent = (adData.spentBudget || 0) + (adData.budgetPerVisit || 0);
+                
+                let updates = {
+                    visits: newVisits,
+                    spentBudget: newSpent
+                };
+                
+                // Check if campaign is complete
+                if (newVisits >= adData.totalVisits) {
+                    updates.status = 'completed';
+                }
+                
+                await adRef.update(updates);
+                
+                // Mark this campaign as completed for today
+                const today = new Date().toISOString().split('T')[0];
+                const completedCampaigns = userData.completedCampaigns || {};
+                completedCampaigns[adId] = today;
+                
+                await database.ref('users/' + currentUser.uid).update({
+                    completedCampaigns: completedCampaigns
+                });
+                
+                userData.completedCampaigns = completedCampaigns;
+                
+                // Update user's daily ad count
+                const todayDate = new Date().toISOString().split('T')[0];
+                let dailyAdCount = userData.dailyAdCount || 0;
+                
+                if (userData.lastAdWatchDate !== todayDate) {
+                    dailyAdCount = 0;
+                }
+                
+                await database.ref('users/' + currentUser.uid).update({
+                    dailyAdCount: dailyAdCount + 1,
+                    lastAdWatchDate: todayDate
+                });
+                
+                userData.dailyAdCount = dailyAdCount + 1;
+                userData.lastAdWatchDate = todayDate;
+                
+                showAlert(`Congratulations! You earned ${reward} coins.`);
+                document.getElementById('website-modal').classList.add('hidden');
+            } catch (error) {
+                console.error("Error completing website ad:", error);
+                showAlert("Error completing website visit.");
+            }
+        }
+        
+        // Show payment modal
+        function showPaymentModal() {
+            paymentModal.classList.remove('hidden');
+        }
+        
+        // Initiate payment
+        function initiatePayment() {
+            const amount = parseFloat(paymentAmountInput.value);
+            
+            if (!amount || amount <= 0) {
+                return showAlert("Please enter a valid amount.");
+            }
+            
+            // Here you would integrate with PayU payment gateway
+            // For demonstration, we'll simulate a successful payment
+            simulatePayment(amount);
+        }
+        
+        // Simulate payment (replace with actual PayU integration)
+        function simulatePayment(amount) {
+            showAlert("Redirecting to payment gateway...");
+            
+            // Simulate payment processing
+            setTimeout(async () => {
+                // In a real implementation, you would verify the payment with PayU's webhook
+                // For demonstration, we'll assume payment was successful
+                
+                // Update advertiser balance
+                const newAdBalance = (userData.adBalance || 0) + amount;
+                
+                await database.ref('users/' + currentUser.uid).update({
+                    adBalance: newAdBalance
+                });
+                
+                userData.adBalance = newAdBalance;
+                
+                // Record transaction
+                const transactionId = database.ref().child('transactions').push().key;
+                const transactionData = {
+                    id: transactionId,
+                    userId: currentUser.uid,
+                    type: 'deposit',
+                    amount: amount,
+                    status: 'completed',
+                    createdAt: Date.now()
+                };
+                
+                await database.ref('transactions/' + transactionId).set(transactionData);
+                
+                updateUI();
+                paymentModal.classList.add('hidden');
+                paymentAmountInput.value = '';
+                
+                showAlert(`Payment successful! ₹${amount} has been added to your ad wallet.`);
+            }, 2000);
+        }
+        
+        // Toggle transaction history visibility
+        function toggleTransactionHistory() {
+            if (transactionHistoryList.classList.contains('hidden')) {
+                loadTransactionHistory();
+                transactionHistoryList.classList.remove('hidden');
+                viewTransactionHistoryBtn.textContent = 'Hide Transaction History';
+            } else {
+                transactionHistoryList.classList.add('hidden');
+                viewTransactionHistoryBtn.textContent = 'View Transaction History';
+            }
+        }
+        
+        // Load transaction history
+        async function loadTransactionHistory() {
+            transactionHistoryList.innerHTML = '<p class="text-gray-600">Loading transactions...</p>';
+            
+            try {
+                const transactionsRef = database.ref('transactions').orderByChild('userId').equalTo(currentUser.uid);
+                const snapshot = await transactionsRef.once('value');
+                
+                if (!snapshot.exists()) {
+                    transactionHistoryList.innerHTML = '<p class="text-gray-600">No transactions found.</p>';
+                    return;
+                }
+                
+                transactionHistoryList.innerHTML = '';
+                const transactions = [];
+                
+                snapshot.forEach(childSnapshot => {
+                    transactions.push(childSnapshot.val());
+                });
+                
+                transactions.sort((a, b) => b.createdAt - a.createdAt);
+                
+                transactions.forEach(transaction => {
+                    const date = new Date(transaction.createdAt).toLocaleDateString();
+                    const amountColor = transaction.type === 'deposit' ? 'text-green-600' : 'text-red-600';
+                    const amountSign = transaction.type === 'deposit' ? '+' : '-';
+                    
+                    transactionHistoryList.innerHTML += `
+                        <div class="card-bg p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-1">
+                                <h3 class="font-semibold capitalize">${transaction.type}</h3>
+                                <span class="font-bold ${amountColor}">${amountSign}₹${transaction.amount}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <p class="text-sm text-gray-600">Status: <span class="capitalize">${transaction.status}</span></p>
+                                <p class="text-xs text-gray-600">${date}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (error) {
+                console.error("Error loading transactions:", error);
+                transactionHistoryList.innerHTML = '<p class="text-warning">Error loading transactions.</p>';
+            }
+        }
+        
+        // Create video ad (with balance validation)
+        async function createVideoAd() {
+            const videoUrl = document.getElementById('video-url').value;
+            const duration = parseInt(videoDurationSelect.value);
+            const views = parseInt(videoViewsInput.value);
+            const paymentMethod = document.querySelector('input[name="video-payment"]:checked').value;
+            
+            if (!videoUrl || !views) {
+                return showAlert("Please fill all fields.");
+            }
+            
+            const costPerView = appConfig.videoAdRates[duration] || 20;
+            const totalCost = costPerView * views;
+            
+            // Check if user has enough balance
+            if (paymentMethod === 'adBalance') {
+                const requiredBalance = totalCost * appConfig.coinValue;
+                if (userData.adBalance < requiredBalance) {
+                    return showAlert(`Insufficient balance in your ad wallet. You need ₹${requiredBalance.toFixed(2)} but have ₹${userData.adBalance.toFixed(2)}.`);
+                }
+            } else {
+                if (userData.balance < totalCost) {
+                    return showAlert(`Insufficient coins in your main balance. You need ${totalCost} coins but have ${userData.balance}.`);
+                }
+            }
+            
+            try {
+                const adId = database.ref().child('videoAds').push().key;
+                
+                const videoAdData = {
+                    id: adId,
+                    advertiserId: currentUser.uid,
+                    videoUrl: videoUrl,
+                    title: "User Video Ad",
+                    reward: costPerView,
+                    watchTime: duration,
+                    budgetPerView: costPerView,
+                    totalViews: views,
+                    totalBudget: totalCost,
+                    spentBudget: 0,
+                    views: 0,
+                    status: "active",
+                    createdAt: Date.now()
+                };
+                
+                await database.ref('videoAds/' + adId).set(videoAdData);
+                
+                // Deduct from appropriate balance
+                if (paymentMethod === 'adBalance') {
+                    const newAdBalance = userData.adBalance - (totalCost * appConfig.coinValue);
+                    await database.ref('users/' + currentUser.uid).update({
+                        adBalance: newAdBalance
+                    });
+                    userData.adBalance = newAdBalance;
+                } else {
+                    await updateBalance(-totalCost);
+                }
+                
+                // Record transaction
+                const transactionId = database.ref().child('transactions').push().key;
+                const transactionData = {
+                    id: transactionId,
+                    userId: currentUser.uid,
+                    type: 'campaign',
+                    amount: totalCost,
+                    description: 'Video Ad Campaign',
+                    status: 'completed',
+                    createdAt: Date.now()
+                };
+                
+                await database.ref('transactions/' + transactionId).set(transactionData);
+                
+                updateUI();
+                
+                showAlert("Video ad created successfully!");
+                
+                // Clear form
+                document.getElementById('video-url').value = '';
+                document.getElementById('video-views').value = '';
+                calculateVideoAdCost();
+            } catch (error) {
+                console.error("Error creating video ad:", error);
+                showAlert("Error creating video ad.");
+            }
+        }
+        
+        // Create website ad (with balance validation)
+        async function createWebsiteAd() {
+            const websiteUrl = document.getElementById('website-url').value;
+            const duration = parseInt(websiteDurationSelect.value);
+            const visits = parseInt(websiteVisitsInput.value);
+            const paymentMethod = document.querySelector('input[name="website-payment"]:checked').value;
+            
+            if (!websiteUrl || !visits) {
+                return showAlert("Please fill all fields.");
+            }
+            
+            const costPerVisit = appConfig.websiteAdRates[duration] || 20;
+            const totalCost = costPerVisit * visits;
+            
+            // Check if user has enough balance
+            if (paymentMethod === 'adBalance') {
+                const requiredBalance = totalCost * appConfig.coinValue;
+                if (userData.adBalance < requiredBalance) {
+                    return showAlert(`Insufficient balance in your ad wallet. You need ₹${requiredBalance.toFixed(2)} but have ₹${userData.adBalance.toFixed(2)}.`);
+                }
+            } else {
+                if (userData.balance < totalCost) {
+                    return showAlert(`Insufficient coins in your main balance. You need ${totalCost} coins but have ${userData.balance}.`);
+                }
+            }
+            
+            try {
+                const adId = database.ref().child('websiteAds').push().key;
+                
+                const websiteAdData = {
+                    id: adId,
+                    advertiserId: currentUser.uid,
+                    websiteUrl: websiteUrl,
+                    title: "User Website Ad",
+                    reward: costPerVisit,
+                    visitTime: duration,
+                    budgetPerVisit: costPerVisit,
+                    totalVisits: visits,
+                    totalBudget: totalCost,
+                    spentBudget: 0,
+                    visits: 0,
+                    status: "active",
+                    createdAt: Date.now()
+                };
+                
+                await database.ref('websiteAds/' + adId).set(websiteAdData);
+                
+                // Deduct from appropriate balance
+                if (paymentMethod === 'adBalance') {
+                    const newAdBalance = userData.adBalance - (totalCost * appConfig.coinValue);
+                    await database.ref('users/' + currentUser.uid).update({
+                        adBalance: newAdBalance
+                    });
+                    userData.adBalance = newAdBalance;
+                } else {
+                    await updateBalance(-totalCost);
+                }
+                
+                // Record transaction
+                const transactionId = database.ref().child('transactions').push().key;
+                const transactionData = {
+                    id: transactionId,
+                    userId: currentUser.uid,
+                    type: 'campaign',
+                    amount: totalCost,
+                    description: 'Website Ad Campaign',
+                    status: 'completed',
+                    createdAt: Date.now()
+                };
+                
+                await database.ref('transactions/' + transactionId).set(transactionData);
+                
+                updateUI();
+                
+                showAlert("Website ad created successfully!");
+                
+                // Clear form
+                document.getElementById('website-url').value = '';
+                document.getElementById('website-visits').value = '';
+                calculateWebsiteAdCost();
+            } catch (error) {
+                console.error("Error creating website ad:", error);
+                showAlert("Error creating website ad.");
+            }
+        }
+        
+        // Load active campaigns
+        async function loadActiveCampaigns() {
+            const container = document.getElementById('active-campaigns-list');
+            container.innerHTML = '<p class="text-gray-600">Loading campaigns...</p>';
+            
+            try {
+                const videoAdsRef = database.ref('videoAds').orderByChild('advertiserId').equalTo(currentUser.uid);
+                const websiteAdsRef = database.ref('websiteAds').orderByChild('advertiserId').equalTo(currentUser.uid);
+                
+                const [videoSnapshot, websiteSnapshot] = await Promise.all([
+                    videoAdsRef.once('value'),
+                    websiteAdsRef.once('value')
+                ]);
+                
+                container.innerHTML = '';
+                
+                if (!videoSnapshot.exists() && !websiteSnapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600">You have no active campaigns.</p>';
+                    return;
+                }
+                
+                if (videoSnapshot.exists()) {
+                    videoSnapshot.forEach(childSnapshot => {
+                        const ad = childSnapshot.val();
+                        const progress = Math.min(100, ((ad.views || 0) / ad.totalViews) * 100);
+                        container.innerHTML += `
+                            <div class="card-bg p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-semibold">Video Ad</h4>
+                                    <span class="text-xs px-2 py-1 bg-green-500 text-white rounded-full">${ad.status}</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Views: ${ad.views || 0} / ${ad.totalViews}</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: ${progress}%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600">Spent: ${ad.spentBudget || 0} / ${ad.totalBudget} coins</p>
+                            </div>
+                        `;
+                    });
+                }
+                
+                if (websiteSnapshot.exists()) {
+                    websiteSnapshot.forEach(childSnapshot => {
+                        const ad = childSnapshot.val();
+                        const progress = Math.min(100, ((ad.visits || 0) / ad.totalVisits) * 100);
+                        container.innerHTML += `
+                            <div class="card-bg p-3 rounded-lg">
+                                <div class="flex justify-between items-center mb-2">
+                                    <h4 class="font-semibold">Website Ad</h4>
+                                    <span class="text-xs px-2 py-1 bg-green-500 text-white rounded-full">${ad.status}</span>
+                                </div>
+                                <p class="text-sm text-gray-600">Visits: ${ad.visits || 0} / ${ad.totalVisits}</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: ${progress}%"></div>
+                                </div>
+                                <p class="text-sm text-gray-600">Spent: ${ad.spentBudget || 0} / ${ad.totalBudget} coins</p>
+                            </div>
+                        `;
+                    });
+                }
+            } catch (error) {
+                console.error("Error loading campaigns:", error);
+                container.innerHTML = '<p class="text-warning">Error loading campaigns.</p>';
+            }
+        }
+        
+        // Show ad and complete task
+        async function showAdAndCompleteTask(taskType) {
+            const taskRewards = {
+                'appInstall': 25,
+                'quiz': 30,
+                'survey': 40,
+                'socialMedia': 20,
+                'screenshot': 15,
+                'share': 35,
+                'rating': 25
+            };
+            
+            const reward = taskRewards[taskType] || 20;
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Check if user has already completed this task today
+            if (userData.completedTasks && userData.completedTasks[taskType] === today) {
+                return showAlert(`You have already completed this task today.`);
+            }
+            
+            // Show ad before completing task
+            show_9812037().then(async () => {
+                await updateBalance(reward);
+                
+                // Mark task as completed for today
+                const completedTasks = userData.completedTasks || {};
+                completedTasks[taskType] = today;
+                
+                await database.ref('users/' + currentUser.uid).update({
+                    completedTasks: completedTasks
+                });
+                
+                userData.completedTasks = completedTasks;
+                
+                showAlert(`Congratulations! You earned ${reward} coins.`);
+            }).catch(e => {
+                console.error("Ad error:", e);
+                showAlert('Ad not available. Please try again later.');
+            });
+        }
+        
+        // Update user balance
+        async function updateBalance(amount) {
+            if (!currentUser) return;
+            
+            const newBalance = (userData.balance || 0) + amount;
+            
+            try {
+                await database.ref('users/' + currentUser.uid).update({
+                    balance: newBalance
+                });
+                
+                userData.balance = newBalance;
+                updateUI();
+            } catch (error) {
+                console.error("Error updating balance:", error);
+                throw error;
+            }
+        }
+        
+        // Show alert message
+        function showAlert(message) {
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('custom-alert').classList.remove('hidden');
+        }
+        window.showAlert = showAlert;
+    </script>
+</body>
+</html>
