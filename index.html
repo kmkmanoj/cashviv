@@ -3,21 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CashViv - Earn Money Online</title>
-    
-    <!-- Montag Ad SDK -->
-    <script src='//libtl.com/sdk.js' data-zone='9812037' data-sdk='show_9812037'></script>
-    
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-    
-    <!-- UI Libraries -->
+    <title>CashViv - Referral Program</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <style>
         :root {
             --primary: #4361ee;
@@ -168,43 +161,6 @@
                         <!-- Website ads will be loaded here -->
                     </div>
                 </section>
-
-                <!-- Additional Earning Options -->
-                <section>
-                    <h2 class="text-lg font-semibold mb-3">More Ways to Earn</h2>
-                    <div class="space-y-3">
-                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
-                            <div class="flex items-center space-x-3">
-                                <span class="text-3xl">📱</span>
-                                <div>
-                                    <h3 class="font-semibold">App Installation</h3>
-                                    <p class="text-xs text-gray-600">Install & open apps to earn coins</p>
-                                </div>
-                            </div>
-                            <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn" onclick="showAdAndCompleteTask('appInstall')">Earn 25 Coins</button>
-                        </div>
-                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
-                            <div class="flex items-center space-x-3">
-                                <span class="text-3xl">📊</span>
-                                <div>
-                                    <h3 class="font-semibold">Quiz Challenge</h3>
-                                    <p class="text-xs text-gray-600">Answer questions correctly</p>
-                                </div>
-                            </div>
-                            <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn" onclick="showAdAndCompleteTask('quiz')">Earn 30 Coins</button>
-                        </div>
-                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
-                            <div class="flex items-center space-x-3">
-                                <span class="text-3xl">📝</span>
-                                <div>
-                                    <h3 class="font-semibold">Short Survey</h3>
-                                    <p class="text-xs text-gray-600">Share your opinion</p>
-                                </div>
-                            </div>
-                            <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn" onclick="showAdAndCompleteTask('survey')">Earn 40 Coins</button>
-                        </div>
-                    </div>
-                </section>
             </div>
 
             <!-- Tasks Page -->
@@ -239,29 +195,6 @@
                     <input type="text" id="bonus-code-input" placeholder="Enter bonus code" class="w-full p-3 rounded-lg input-field mb-3">
                     <button id="redeem-code-btn" class="w-full p-3 rounded-lg btn-primary">Redeem Code</button>
                     <p class="text-center text-gray-600 mt-3">Check our social media for new codes!</p>
-                </div>
-
-                <!-- More Earning Options -->
-                <div class="card-bg p-4 rounded-lg mt-4">
-                    <h3 class="font-semibold mb-3 text-center">More Earning Options</h3>
-                    <div class="grid grid-cols-2 gap-3">
-                        <button class="p-3 rounded-lg bg-purple-100 text-purple-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('socialMedia')">
-                            <span class="text-2xl">📲</span>
-                            <span class="text-xs mt-1">Social Media</span>
-                        </button>
-                        <button class="p-3 rounded-lg bg-blue-100 text-blue-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('screenshot')">
-                            <span class="text-2xl">📸</span>
-                            <span class="text-xs mt-1">Screenshot</span>
-                        </button>
-                        <button class="p-3 rounded-lg bg-green-100 text-green-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('share')">
-                            <span class="text-2xl">🔗</span>
-                            <span class="text-xs mt-1">Share App</span>
-                        </button>
-                        <button class="p-3 rounded-lg bg-yellow-100 text-yellow-700 font-semibold flex flex-col items-center justify-center" onclick="showAdAndCompleteTask('rating')">
-                            <span class="text-2xl">⭐</span>
-                            <span class="text-xs mt-1">Rate Us</span>
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -398,7 +331,7 @@
                          <span id="referral-code" class="text-2xl font-bold tracking-widest text-primary">LOADING...</span>
                          <button id="copy-code-btn" class="ml-4"><i data-lucide="copy" class="w-6 h-6 text-gray-400"></i></button>
                      </div>
-                     <p class="text-sm text-gray-600 mb-4">Earn 500 coins for each friend who signs up!</p>
+                     <p class="text-sm text-gray-600 mb-4">Earn 500 coins for each friend who signs up and completes 5 tasks!</p>
                      <p class="text-sm text-gray-600">Share your code with friends.</p>
                  </div>
                  <button id="share-btn" class="w-full p-3 rounded-lg btn-primary">Share Your Code</button>
@@ -408,6 +341,10 @@
                     <div class="flex justify-between mb-2">
                         <span class="text-gray-600">Total Referrals:</span>
                         <span class="font-semibold" id="total-referrals">0</span>
+                    </div>
+                    <div class="flex justify-between mb-2">
+                        <span class="text-gray-600">Pending Rewards:</span>
+                        <span class="font-semibold" id="pending-referrals">0</span>
                     </div>
                     <div class="flex justify-between">
                         <span class="text-gray-600">Earned from Referrals:</span>
@@ -419,6 +356,13 @@
                     <h3 class="font-semibold mb-3 text-center">Have a referral code?</h3>
                     <input id="enter-referral-code" type="text" placeholder="Enter code here" class="w-full p-3 rounded-lg input-field mb-3">
                     <button id="apply-referral-btn" class="w-full p-3 rounded-lg btn-outline-primary">Apply Code</button>
+                 </div>
+
+                 <div class="card-bg p-4 rounded-lg mt-4">
+                    <h3 class="font-semibold mb-3">Referral Progress</h3>
+                    <div id="referral-progress-list" class="space-y-3">
+                        <p class="text-gray-600 text-center">No referral progress to show yet.</p>
+                    </div>
                  </div>
             </div>
 
@@ -439,7 +383,7 @@
                 
                 <div class="card-bg p-4 rounded-lg">
                     <h3 class="font-semibold mb-3">Referral Program</h3>
-                    <p class="text-sm text-gray-600 mb-3">Share your referral code with friends and earn 500 coins when they sign up!</p>
+                    <p class="text-sm text-gray-600 mb-3">Share your referral code with friends and earn 500 coins when they complete 5 tasks!</p>
                     <button onclick="navigateTo('refer-page')" class="w-full p-3 rounded-lg btn-outline-primary">Go to Referral Page</button>
                 </div>
                 
@@ -564,6 +508,11 @@
                 10: 20, // 10 seconds = 20 coins
                 30: 50, // 30 seconds = 50 coins
                 60: 100 // 60 seconds = 100 coins
+            },
+            referralBonus: {
+                newUser: 300, // Coins for new user
+                referrer: 500, // Coins for referrer after conditions met
+                requiredTasks: 5 // Number of tasks new user must complete
             }
         };
         
@@ -584,6 +533,7 @@
         const withdrawalAmountAfterFeeEl = document.getElementById('withdrawal-amount-after-fee');
         const withdrawalFeeEl = document.getElementById('withdrawal-fee');
         const totalReferralsEl = document.getElementById('total-referrals');
+        const pendingReferralsEl = document.getElementById('pending-referrals');
         const referralEarningsEl = document.getElementById('referral-earnings');
         const adBalanceEl = document.getElementById('ad-balance');
         const adCoinBalanceEl = document.getElementById('ad-coin-balance');
@@ -684,12 +634,14 @@
                         upiId: "",
                         adBalance: 0,
                         totalReferrals: 0,
+                        pendingReferrals: 0,
                         referralEarnings: 0,
                         usedBonusCodes: [],
                         spinUsed: false,
                         scratchUsed: false,
                         completedTasks: {},
-                        completedCampaigns: {}
+                        completedCampaigns: {},
+                        referralProgress: {} // Track progress of referred users
                     };
                     
                     await userRef.set(defaultUserData);
@@ -751,6 +703,7 @@
             minWithdrawalCashEl.textContent = (appConfig.minWithdrawal * appConfig.coinValue).toFixed(2);
             
             totalReferralsEl.textContent = userData.totalReferrals || 0;
+            pendingReferralsEl.textContent = userData.pendingReferrals || 0;
             referralEarningsEl.textContent = (userData.referralEarnings || 0) + ' coins';
             
             adBalanceEl.textContent = (userData.adBalance || 0).toFixed(2);
@@ -766,6 +719,11 @@
             const profileUpiField = document.getElementById('profile-upi');
             if (profileUpiField) {
                 profileUpiField.value = userData.upiId || '';
+            }
+            
+            // Load referral progress if on refer page
+            if (document.getElementById('refer-page').classList.contains('active')) {
+                loadReferralProgress();
             }
         }
         
@@ -852,7 +810,9 @@
             } else if (pageId === 'refer-page') {
                 // Update referral stats
                 totalReferralsEl.textContent = userData.totalReferrals || 0;
+                pendingReferralsEl.textContent = userData.pendingReferrals || 0;
                 referralEarningsEl.textContent = (userData.referralEarnings || 0) + ' coins';
+                loadReferralProgress();
             }
         }
         window.navigateTo = navigateTo;
@@ -956,12 +916,49 @@
             loader.style.display = 'flex';
             
             try {
-                await auth.createUserWithEmailAndPassword(email, password);
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
                 
-                // Save referral code to apply after user creation
+                // Create user data with a unique referral code
+                const ownReferralCode = generateReferralCode();
+                const userRef = database.ref('users/' + user.uid);
+                
+                const defaultUserData = {
+                    uid: user.uid,
+                    name: name,
+                    email: email,
+                    balance: 50,
+                    referralCode: ownReferralCode,
+                    referredBy: null,
+                    lastNotificationCheck: Date.now(),
+                    createdAt: Date.now(),
+                    dailyAdCount: 0,
+                    lastAdWatchDate: new Date().toISOString().split('T')[0],
+                    isBlocked: false,
+                    checkinStreak: 0,
+                    lastCheckin: null,
+                    upiId: "",
+                    adBalance: 0,
+                    totalReferrals: 0,
+                    pendingReferrals: 0,
+                    referralEarnings: 0,
+                    usedBonusCodes: [],
+                    spinUsed: false,
+                    scratchUsed: false,
+                    completedTasks: {},
+                    completedCampaigns: {},
+                    referralProgress: {}
+                };
+                
+                await userRef.set(defaultUserData);
+                userData = defaultUserData;
+                
+                // Apply referral code if provided during signup
                 if (referralCode) {
-                    localStorage.setItem('pendingReferral', referralCode);
+                    await applyReferralBonus(referralCode);
                 }
+                
+                showAlert("Account created successfully!");
             } catch (error) {
                 showAlert(error.message);
                 loader.style.display = 'none';
@@ -1010,399 +1007,28 @@
             }
         }
         
-        // Load notifications
-        async function loadNotifications() {
-            const listEl = document.getElementById('notifications-list');
-            listEl.innerHTML = '<p class="text-gray-600">Loading...</p>';
-            notificationDot.style.display = 'none';
-            
-            try {
-                const notificationsRef = database.ref('notifications');
-                const snapshot = await notificationsRef.orderByChild('createdAt').limitToLast(20).once('value');
-                
-                if (!snapshot.exists()) {
-                    listEl.innerHTML = '<p class="text-gray-600 text-center">No notifications yet.</p>';
-                    return;
-                }
-                
-                listEl.innerHTML = '';
-                const notifications = [];
-                
-                snapshot.forEach(childSnapshot => {
-                    notifications.push(childSnapshot.val());
-                });
-                
-                notifications.reverse().forEach(notification => {
-                    const date = new Date(notification.createdAt).toLocaleDateString();
-                    listEl.innerHTML += `
-                        <div class="card-bg p-4 rounded-lg">
-                            <div class="flex justify-between items-center mb-1">
-                                <h3 class="font-bold">${notification.title}</h3>
-                                <p class="text-xs text-gray-600">${date}</p>
-                            </div>
-                            <p class="text-sm text-gray-600">${notification.message}</p>
-                        </div>
-                    `;
-                });
-                
-                // Update last notification check
-                await database.ref('users/' + currentUser.uid).update({
-                    lastNotificationCheck: Date.now()
-                });
-            } catch (error) {
-                console.error("Error loading notifications:", error);
-                listEl.innerHTML = '<p class="text-warning">Error loading notifications.</p>';
-            }
+        // Show alert message
+        function showAlert(message) {
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('custom-alert').classList.remove('hidden');
         }
         
-        // Load withdrawal history
-        async function loadWithdrawalHistory() {
-            const historyList = document.getElementById('withdrawal-history-list');
-            historyList.innerHTML = '<p class="text-gray-600">Loading history...</p>';
-            
-            try {
-                const withdrawalsRef = database.ref('withdrawals').orderByChild('userId').equalTo(currentUser.uid);
-                const snapshot = await withdrawalsRef.once('value');
-                
-                if (!snapshot.exists()) {
-                    historyList.innerHTML = '<p class="text-gray-600">You haven\'t made any withdrawals yet.</p>';
-                    return;
-                }
-                
-                historyList.innerHTML = '';
-                const withdrawals = [];
-                
-                snapshot.forEach(childSnapshot => {
-                    withdrawals.push(childSnapshot.val());
-                });
-                
-                withdrawals.sort((a, b) => b.requestedAt - a.requestedAt);
-                
-                withdrawals.forEach(request => {
-                    const status = request.status;
-                    let statusColor = 'text-yellow-500';
-                    
-                    if (status === 'approved') statusColor = 'text-green-500';
-                    else if (status === 'rejected') statusColor = 'text-red-500';
-                    
-                    const date = new Date(request.requestedAt).toLocaleDateString();
-                    const amountAfterFee = (request.amount * appConfig.coinValue * (1 - appConfig.platformFee)).toFixed(2);
-                    
-                    historyList.innerHTML += `
-                        <div class="card-bg p-3 rounded-lg flex items-center justify-between">
-                            <div>
-                                <p class="font-semibold">${request.amount} Coins - ${request.method}</p>
-                                <p class="text-xs text-gray-600">Received: ₹${amountAfterFee}</p>
-                                <p class="text-xs text-gray-600">${date}</p>
-                            </div>
-                            <p class="font-bold ${statusColor} capitalize">${status}</p>
-                        </div>
-                    `;
-                });
-            } catch (error) {
-                console.error("Error fetching withdrawal history: ", error);
-                historyList.innerHTML = '<p class="text-warning">Error loading withdrawal history.</p>';
-            }
-        }
-        
-        // Update withdrawal calculation
-        function updateWithdrawalCalculation() {
-            const amount = parseInt(document.getElementById('withdraw-amount').value) || 0;
-            const cashValue = amount * appConfig.coinValue;
-            const fee = cashValue * appConfig.platformFee;
-            const amountAfterFee = cashValue - fee;
-            
-            withdrawalAmountAfterFeeEl.textContent = amountAfterFee.toFixed(2);
-            withdrawalFeeEl.textContent = fee.toFixed(2);
-        }
-        
-        // Handle withdrawal request
-        async function handleWithdrawal() {
-            const amount = parseInt(document.getElementById('withdraw-amount').value);
-            const method = document.getElementById('withdraw-method').value;
-            const paymentDetailInput = document.getElementById('payment-detail-input');
-            const paymentDetail = paymentDetailInput ? paymentDetailInput.value.trim() : '';
-            
-            const minWithdrawal = appConfig.minWithdrawal || 5000;
-            
-            if (!amount || amount <= 0) {
-                return showAlert("Please enter a valid amount.");
-            }
-            
-            if (amount < minWithdrawal) {
-                return showAlert(`Minimum withdrawal is ${minWithdrawal} coins.`);
-            }
-            
-            if (amount > userData.balance) {
-                return showAlert("Insufficient balance.");
-            }
-            
-            if (!paymentDetail) {
-                return showAlert("Please enter payment details (UPI ID or Paytm Number).");
-            }
-            
-            try {
-                // Show ad before withdrawal
-                show_9812037().then(async () => {
-                    // Update balance
-                    await updateBalance(-amount);
-                    
-                    // Create withdrawal request
-                    const withdrawalId = database.ref().child('withdrawals').push().key;
-                    const withdrawalData = {
-                        id: withdrawalId,
-                        userId: currentUser.uid,
-                        userName: userData.name,
-                        userEmail: userData.email,
-                        amount: amount,
-                        method: method,
-                        paymentDetail: paymentDetail,
-                        status: "pending",
-                        requestedAt: Date.now()
-                    };
-                    
-                    await database.ref('withdrawals/' + withdrawalId).set(withdrawalData);
-                    
-                    showAlert("Withdrawal request submitted successfully!");
-                    document.getElementById('withdraw-amount').value = '';
-                    
-                    if (paymentDetailInput) {
-                        paymentDetailInput.value = '';
-                    }
-                    
-                    // Reload withdrawal history
-                    loadWithdrawalHistory();
-                }).catch(e => {
-                    console.error("Ad error:", e);
-                    showAlert('Ad not available. Please try again later.');
-                });
-            } catch (error) {
-                showAlert("Error submitting request: " + error.message);
-                // Revert balance update if failed
-                await updateBalance(amount);
-            }
-        }
-        
-        // Apply referral code
-        async function handleApplyReferralCode() {
-            if (userData.referredBy) {
-                return showAlert("You have already used a referral code.");
-            }
-            
-            const codeInput = document.getElementById('enter-referral-code');
-            const code = codeInput.value.trim().toUpperCase();
-            
-            if (!code) {
-                return showAlert("Please enter a code.");
-            }
-            
-            if (code === userData.referralCode) {
-                return showAlert("You cannot use your own referral code.");
-            }
-            
-            loader.style.display = 'flex';
-            await applyReferralBonus(code, true);
-            codeInput.value = '';
-            loader.style.display = 'none';
-        }
-        
-        // Apply referral bonus
-        async function applyReferralBonus(referrerCode, isManualApply = false) {
-            try {
-                const usersRef = database.ref('users');
-                const snapshot = await usersRef.orderByChild('referralCode').equalTo(referrerCode).once('value');
-                
-                if (snapshot.exists()) {
-                    const referrerData = Object.values(snapshot.val())[0];
-                    const referrerId = Object.keys(snapshot.val())[0];
-                    
-                    // Update referrer's balance and referral count
-                    await database.ref('users/' + referrerId).update({
-                        balance: (referrerData.balance || 0) + 500,
-                        totalReferrals: (referrerData.totalReferrals || 0) + 1,
-                        referralEarnings: (referrerData.referralEarnings || 0) + 500
-                    });
-                    
-                    // Update new user's referredBy field and add bonus
-                    await database.ref('users/' + currentUser.uid).update({
-                        referredBy: referrerCode,
-                        balance: (userData.balance || 0) + 300
-                    });
-                    
-                    userData.balance += 300;
-                    userData.referredBy = referrerCode;
-                    
-                    updateUI();
-                    
-                    if (isManualApply) {
-                        showAlert("Code applied successfully! You received 300 coins.");
-                    }
-                } else {
-                    if (isManualApply) {
-                        showAlert("Invalid referral code.");
-                    }
-                }
-            } catch(error) {
-                console.error("Error applying referral bonus: ", error);
-                if (isManualApply) {
-                    showAlert("Error applying referral code.");
-                }
-            }
-        }
-        
-        // Copy referral code
-        function copyReferralCode() {
-            const textToCopy = referralCodeEl.textContent;
-            const textArea = document.createElement("textarea");
-            
-            textArea.style.position = 'fixed';
-            textArea.style.top = '-100px';
-            textArea.value = textToCopy;
-            document.body.appendChild(textArea);
-            textArea.focus();
-            textArea.select();
-            
-            try {
-                document.execCommand('copy');
-                showAlert("Referral code copied!");
-            } catch (err) {
-                showAlert("Failed to copy code.");
-            }
-            
-            document.body.removeChild(textArea);
-        }
-        
-        // Share referral code
-        function shareReferralCode() {
-            const text = `Join CashViv and earn money online! Use my referral code for a bonus: ${userData.referralCode}`;
-            
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Join CashViv!',
-                    text: text,
-                    url: window.location.href
-                }).catch((error) => console.error("Share failed:", error));
-            } else {
-                copyReferralCode();
-                showAlert("Share feature not available. Referral code copied to clipboard instead!");
-            }
-        }
-        
-        // Save profile changes
-        async function saveProfile() {
-            const upiId = document.getElementById('profile-upi').value;
-            
-            try {
-                await database.ref('users/' + currentUser.uid).update({
-                    upiId: upiId
-                });
-                
-                userData.upiId = upiId;
-                showAlert("Profile updated successfully!");
-            } catch (error) {
-                showAlert("Error updating profile: " + error.message);
-            }
-        }
-        
-        // Handle daily check-in
-        async function handleDailyCheckin() {
-            const today = new Date().toISOString().split('T')[0];
-            const lastCheckin = userData.lastCheckin ? new Date(userData.lastCheckin).toISOString().split('T')[0] : null;
-            
-            if (lastCheckin === today) {
-                return showAlert("You have already checked in today.");
-            }
-            
-            const checkinStreak = userData.checkinStreak || 0;
-            const nextDay = (checkinStreak % 7) + 1;
-            const reward = appConfig.checkinRewards[nextDay - 1] || 10;
-            
-            try {
-                // Show ad before check-in
-                show_9812037().then(async () => {
-                    await updateBalance(reward);
-                    
-                    await database.ref('users/' + currentUser.uid).update({
-                        lastCheckin: Date.now(),
-                        checkinStreak: nextDay === 1 ? 1 : checkinStreak + 1
-                    });
-                    
-                    userData.lastCheckin = Date.now();
-                    userData.checkinStreak = nextDay === 1 ? 1 : checkinStreak + 1;
-                    
-                    updateCheckinStatus();
-                    showAlert(`Congratulations! You earned ${reward} coins.`);
-                }).catch(e => {
-                    console.error("Ad error:", e);
-                    showAlert('Ad not available. Please try again later.');
-                });
-            } catch (error) {
-                showAlert("Error checking in: " + error.message);
-            }
-        }
-        
-        // Initialize spin wheel
+        // Initialize the spin wheel
         function initializeWheel() {
             const wheel = document.getElementById('wheel');
-            const prizes = appConfig.wheelPrizes;
-            const sliceAngle = 360 / prizes.length;
-            
             wheel.innerHTML = '';
             
-            prizes.forEach((prize, index) => {
-                const angle = index * sliceAngle;
-                const slice = document.createElement('div');
-                
-                slice.className = 'wheel-item';
-                slice.style.transform = `rotate(${angle}deg)`;
-                slice.style.background = `hsl(${angle}, 70%, 50%)`;
-                slice.innerHTML = `<div style="transform: rotate(${sliceAngle/2}deg); text-align: center; padding-top: 10px;">${prize}</div>`;
-                
-                wheel.appendChild(slice);
-            });
-        }
-        
-        // Spin the wheel
-        async function spinWheel() {
-            if (userData.spinUsed) {
-                return showAlert("You have already used your spin today.");
-            }
+            const prizes = appConfig.wheelPrizes;
+            const anglePerPrize = 360 / prizes.length;
             
-            // Show ad before spin
-            show_9812037().then(async () => {
-                const spinButton = document.getElementById('spin-button');
-                spinButton.disabled = true;
-                
-                const wheel = document.getElementById('wheel');
-                const prizes = appConfig.wheelPrizes;
-                const selectedPrize = prizes[Math.floor(Math.random() * prizes.length)];
-                
-                // Calculate rotation (multiple full rotations plus the selected prize)
-                const fullRotations = 5;
-                const sliceAngle = 360 / prizes.length;
-                const prizeIndex = prizes.indexOf(selectedPrize);
-                const finalRotation = fullRotations * 360 + (360 - prizeIndex * sliceAngle);
-                
-                // Animate the wheel
-                wheel.style.transition = 'transform 5s cubic-bezier(0.3, 0.1, 0.2, 1)';
-                wheel.style.transform = `rotate(${finalRotation}deg)`;
-                
-                // Wait for animation to complete
-                setTimeout(async () => {
-                    await updateBalance(selectedPrize);
-                    
-                    await database.ref('users/' + currentUser.uid).update({
-                        spinUsed: true
-                    });
-                    
-                    userData.spinUsed = true;
-                    showAlert(`Congratulations! You won ${selectedPrize} coins.`);
-                    
-                    spinButton.disabled = false;
-                }, 5000);
-            }).catch(e => {
-                console.error("Ad error:", e);
-                showAlert('Ad not available. Please try again later.');
+            prizes.forEach((prize, index) => {
+                const angle = index * anglePerPrize;
+                const item = document.createElement('div');
+                item.className = 'wheel-item';
+                item.style.transform = `rotate(${angle}deg)`;
+                item.style.background = index % 2 === 0 ? '#4361ee' : '#3a0ca3';
+                item.innerHTML = `<div style="transform: rotate(${anglePerPrize/2}deg); color: white; text-align: center; padding-top: 10px;">${prize}</div>`;
+                wheel.appendChild(item);
             });
         }
         
@@ -1411,34 +1037,41 @@
             const canvas = document.getElementById('scratch-canvas');
             const ctx = canvas.getContext('2d');
             
-            // Draw the scratch card background
-            ctx.fillStyle = '#4361ee';
+            // Fill with gradient
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#4361ee');
+            gradient.addColorStop(1, '#3a0ca3');
+            ctx.fillStyle = gradient;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             
-            ctx.fillStyle = '#ffffff';
-            ctx.font = '20px Arial';
+            // Add text
+            ctx.font = 'bold 24px Inter';
+            ctx.fillStyle = 'white';
             ctx.textAlign = 'center';
-            ctx.fillText('SCRATCH HERE', canvas.width / 2, canvas.height / 2);
+            ctx.fillText('Scratch to Reveal', canvas.width / 2, canvas.height / 2);
             
             // Add scratch functionality
             let isDrawing = false;
             
-            canvas.addEventListener('mousedown', startScratching);
-            canvas.addEventListener('touchstart', startScratching);
+            canvas.addEventListener('mousedown', startScratch);
+            canvas.addEventListener('touchstart', startScratch);
             
-            canvas.addEventListener('mousemove', scratch);
-            canvas.addEventListener('touchmove', scratch);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('touchmove', draw);
             
-            canvas.addEventListener('mouseup', stopScratching);
-            canvas.addEventListener('touchend', stopScratching);
+            canvas.addEventListener('mouseup', stopScratch);
+            canvas.addEventListener('touchend', stopScratch);
             
-            function startScratching(e) {
-                if (userData.scratchUsed) return;
+            function startScratch(e) {
+                if (userData.scratchUsed) {
+                    showAlert("You've already used your scratch card today.");
+                    return;
+                }
                 isDrawing = true;
-                scratch(e);
+                draw(e);
             }
             
-            function scratch(e) {
+            function draw(e) {
                 if (!isDrawing) return;
                 
                 const rect = canvas.getBoundingClientRect();
@@ -1451,120 +1084,911 @@
                 ctx.fill();
                 
                 // Check if enough area is scratched
+                checkScratchCompletion();
+            }
+            
+            function stopScratch() {
+                isDrawing = false;
+            }
+            
+            function checkScratchCompletion() {
+                // Simplified check - in a real app, you'd calculate the percentage of scratched area
                 const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                const pixelCount = imageData.data.length / 4;
-                let transparentCount = 0;
+                let transparentPixels = 0;
                 
                 for (let i = 0; i < imageData.data.length; i += 4) {
                     if (imageData.data[i + 3] === 0) {
-                        transparentCount++;
+                        transparentPixels++;
                     }
                 }
                 
-                const scratchedPercent = (transparentCount / pixelCount) * 100;
+                const percentScratched = transparentPixels / (imageData.data.length / 4);
                 
-                if (scratchedPercent > 50) {
+                if (percentScratched > 0.5) {
                     revealScratchResult();
                 }
             }
             
-            function stopScratching() {
-                isDrawing = false;
+            function revealScratchResult() {
+                const reward = appConfig.scratchRewards[Math.floor(Math.random() * appConfig.scratchRewards.length)];
+                document.getElementById('scratch-result').textContent = `${reward} Coins!`;
+                document.getElementById('scratch-result').classList.remove('hidden');
+                
+                // Update user balance
+                updateUserBalance(reward, 'Scratch Card Reward');
+                
+                // Mark as used for today
+                const userRef = database.ref('users/' + currentUser.uid);
+                userRef.update({
+                    scratchUsed: true,
+                    balance: userData.balance + reward
+                });
+                
+                userData.scratchUsed = true;
+                userData.balance += reward;
+                updateUI();
+            }
+        }
+        
+        // Spin the wheel
+        async function spinWheel() {
+            if (userData.spinUsed) {
+                showAlert("You've already spun the wheel today.");
+                return;
             }
             
-            async function revealScratchResult() {
-                if (userData.scratchUsed) return;
+            const spinButton = document.getElementById('spin-button');
+            spinButton.disabled = true;
+            
+            const wheel = document.getElementById('wheel');
+            const prizes = appConfig.wheelPrizes;
+            const selectedPrizeIndex = Math.floor(Math.random() * prizes.length);
+            const selectedPrize = prizes[selectedPrizeIndex];
+            
+            // Calculate rotation (multiple full rotations plus the selected prize)
+            const rotations = 5;
+            const anglePerPrize = 360 / prizes.length;
+            const targetAngle = rotations * 360 + (selectedPrizeIndex * anglePerPrize) - anglePerPrize/2;
+            
+            wheel.style.transition = 'transform 5s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            wheel.style.transform = `rotate(${targetAngle}deg)`;
+            
+            // Wait for animation to complete
+            setTimeout(async () => {
+                showAlert(`Congratulations! You won ${selectedPrize} coins!`);
                 
-                // Show ad before revealing scratch result
-                show_9812037().then(async () => {
-                    const reward = appConfig.scratchRewards[Math.floor(Math.random() * appConfig.scratchRewards.length)];
-                    
-                    await updateBalance(reward);
-                    
-                    await database.ref('users/' + currentUser.uid).update({
-                        scratchUsed: true
-                    });
-                    
-                    userData.scratchUsed = true;
-                    
-                    canvas.classList.add('hidden');
-                    document.getElementById('scratch-result').classList.remove('hidden');
-                    document.getElementById('scratch-result').textContent = `${reward} Coins!`;
-                    
-                    showAlert(`Congratulations! You won ${reward} coins.`);
-                }).catch(e => {
-                    console.error("Ad error:", e);
-                    showAlert('Ad not available. Please try again later.');
+                // Update user balance
+                updateUserBalance(selectedPrize, 'Spin Wheel Reward');
+                
+                // Mark as used for today
+                const userRef = database.ref('users/' + currentUser.uid);
+                userRef.update({
+                    spinUsed: true,
+                    balance: userData.balance + selectedPrize
                 });
+                
+                userData.spinUsed = true;
+                userData.balance += selectedPrize;
+                updateUI();
+                
+                spinButton.disabled = false;
+            }, 5000);
+        }
+        
+        // Handle daily check-in
+        async function handleDailyCheckin() {
+            const today = new Date().toISOString().split('T')[0];
+            const lastCheckin = userData.lastCheckin ? new Date(userData.lastCheckin).toISOString().split('T')[0] : null;
+            
+            if (lastCheckin === today) {
+                showAlert("You've already checked in today.");
+                return;
             }
+            
+            const checkinStreak = userData.checkinStreak || 0;
+            const nextDay = (checkinStreak % 7) + 1;
+            const reward = appConfig.checkinRewards[nextDay - 1] || 10;
+            
+            // Update user data
+            const userRef = database.ref('users/' + currentUser.uid);
+            const newStreak = lastCheckin && isYesterday(new Date(lastCheckin)) ? checkinStreak + 1 : 1;
+            
+            await userRef.update({
+                lastCheckin: new Date().toISOString(),
+                checkinStreak: newStreak,
+                balance: userData.balance + reward
+            });
+            
+            userData.lastCheckin = new Date().toISOString();
+            userData.checkinStreak = newStreak;
+            userData.balance += reward;
+            
+            showAlert(`Check-in successful! You earned ${reward} coins.`);
+            updateUI();
+        }
+        
+        // Check if a date is yesterday
+        function isYesterday(date) {
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            return date.getDate() === yesterday.getDate() &&
+                   date.getMonth() === yesterday.getMonth() &&
+                   date.getFullYear() === yesterday.getFullYear();
         }
         
         // Redeem bonus code
         async function redeemBonusCode() {
-            const codeInput = document.getElementById('bonus-code-input');
-            const code = codeInput.value.trim().toUpperCase();
+            const code = document.getElementById('bonus-code-input').value.trim();
             
             if (!code) {
-                return showAlert("Please enter a code.");
+                showAlert("Please enter a bonus code.");
+                return;
             }
             
             if (userData.usedBonusCodes && userData.usedBonusCodes.includes(code)) {
-                return showAlert("You have already used this code.");
+                showAlert("You've already used this bonus code.");
+                return;
             }
             
-            // Show ad before redeeming code
-            show_9812037().then(async () => {
-                try {
-                    const bonusCodesRef = database.ref('bonusCodes/' + code);
-                    const snapshot = await bonusCodesRef.once('value');
-                    
-                    if (snapshot.exists()) {
-                        const bonusCode = snapshot.val();
-                        
-                        if (bonusCode.validUntil < Date.now()) {
-                            return showAlert("This code has expired.");
-                        }
-                        
-                        if (bonusCode.usageLimit && bonusCode.usageCount >= bonusCode.usageLimit) {
-                            return showAlert("This code has reached its usage limit.");
-                        }
-                        
-                        await updateBalance(bonusCode.reward);
-                        
-                        // Update code usage
-                        await bonusCodesRef.update({
-                            usageCount: (bonusCode.usageCount || 0) + 1
-                        });
-                        
-                        // Mark code as used for this user
-                        const usedCodes = userData.usedBonusCodes || [];
-                        usedCodes.push(code);
-                        
-                        await database.ref('users/' + currentUser.uid).update({
-                            usedBonusCodes: usedCodes
-                        });
-                        
-                        userData.usedBonusCodes = usedCodes;
-                        
-                        codeInput.value = '';
-                        showAlert(`Congratulations! You received ${bonusCode.reward} coins.`);
-                    } else {
-                        showAlert("Invalid bonus code.");
-                    }
-                } catch (error) {
-                    console.error("Error redeeming bonus code:", error);
-                    showAlert("Error redeeming code.");
+            try {
+                const bonusRef = database.ref('bonusCodes/' + code);
+                const snapshot = await bonusRef.once('value');
+                
+                if (!snapshot.exists()) {
+                    showAlert("Invalid bonus code.");
+                    return;
                 }
-            }).catch(e => {
-                console.error("Ad error:", e);
-                showAlert('Ad not available. Please try again later.');
+                
+                const bonusData = snapshot.val();
+                
+                if (bonusData.expires && bonusData.expires < Date.now()) {
+                    showAlert("This bonus code has expired.");
+                    return;
+                }
+                
+                if (bonusData.usageLimit && bonusData.usageCount >= bonusData.usageLimit) {
+                    showAlert("This bonus code has reached its usage limit.");
+                    return;
+                }
+                
+                // Apply bonus
+                const reward = bonusData.reward || 0;
+                updateUserBalance(reward, `Bonus Code: ${code}`);
+                
+                // Update user data
+                const userRef = database.ref('users/' + currentUser.uid);
+                const usedBonusCodes = userData.usedBonusCodes || [];
+                usedBonusCodes.push(code);
+                
+                await userRef.update({
+                    usedBonusCodes: usedBonusCodes,
+                    balance: userData.balance + reward
+                });
+                
+                // Update bonus code usage
+                await bonusRef.update({
+                    usageCount: (bonusData.usageCount || 0) + 1,
+                    lastUsed: Date.now(),
+                    lastUsedBy: currentUser.uid
+                });
+                
+                userData.usedBonusCodes = usedBonusCodes;
+                userData.balance += reward;
+                
+                showAlert(`Bonus code redeemed! You earned ${reward} coins.`);
+                updateUI();
+                
+            } catch (error) {
+                console.error("Error redeeming bonus code:", error);
+                showAlert("Error redeeming bonus code.");
+            }
+        }
+        
+        // Load video ads
+        async function loadVideoAds() {
+            try {
+                const adsRef = database.ref('videoAds').orderByChild('viewsRemaining').startAt(1).limitToFirst(10);
+                const snapshot = await adsRef.once('value');
+                
+                const container = document.getElementById('video-ads-container');
+                container.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600 text-center">No video ads available at the moment.</p>';
+                    return;
+                }
+                
+                snapshot.forEach(adSnapshot => {
+                    const ad = adSnapshot.val();
+                    const adElement = createAdElement(ad, 'video');
+                    container.appendChild(adElement);
+                });
+            } catch (error) {
+                console.error("Error loading video ads:", error);
+            }
+        }
+        
+        // Load website ads
+        async function loadWebsiteAds() {
+            try {
+                const adsRef = database.ref('websiteAds').orderByChild('visitsRemaining').startAt(1).limitToFirst(10);
+                const snapshot = await adsRef.once('value');
+                
+                const container = document.getElementById('website-ads-container');
+                container.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600 text-center">No website ads available at the moment.</p>';
+                    return;
+                }
+                
+                snapshot.forEach(adSnapshot => {
+                    const ad = adSnapshot.val();
+                    const adElement = createAdElement(ad, 'website');
+                    container.appendChild(adElement);
+                });
+            } catch (error) {
+                console.error("Error loading website ads:", error);
+            }
+        }
+        
+        // Create ad element
+        function createAdElement(ad, type) {
+            const element = document.createElement('div');
+            element.className = 'card-bg p-4 rounded-lg campaign-card';
+            
+            const reward = type === 'video' ? 
+                appConfig.videoAdRates[ad.duration] || 20 : 
+                appConfig.websiteAdRates[ad.duration] || 20;
+                
+            element.innerHTML = `
+                <h4 class="font-semibold mb-2">${ad.title || 'Advertisement'}</h4>
+                <p class="text-sm text-gray-600 mb-3">Watch for ${ad.duration} seconds</p>
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-primary">${reward} Coins</span>
+                    <button class="btn-primary px-3 py-1 rounded-lg watch-ad-btn" data-id="${ad.id}" data-type="${type}" data-duration="${ad.duration}" data-reward="${reward}">
+                        ${type === 'video' ? 'Watch' : 'Visit'}
+                    </button>
+                </div>
+            `;
+            
+            // Add event listener to the button
+            element.querySelector('.watch-ad-btn').addEventListener('click', (e) => {
+                const id = e.target.dataset.id;
+                const duration = parseInt(e.target.dataset.duration);
+                const reward = parseInt(e.target.dataset.reward);
+                const type = e.target.dataset.type;
+                
+                if (type === 'video') {
+                    openVideoAdModal(id, duration, reward);
+                } else {
+                    openWebsiteAdModal(id, duration, reward);
+                }
             });
+            
+            return element;
+        }
+        
+        // Open video ad modal
+        function openVideoAdModal(adId, duration, reward) {
+            document.getElementById('video-time-required').textContent = duration;
+            document.getElementById('video-reward-amount').textContent = reward;
+            document.getElementById('video-timer').textContent = duration;
+            
+            const modal = document.getElementById('video-modal');
+            modal.classList.remove('hidden');
+            
+            // Store ad info for later use
+            modal.dataset.adId = adId;
+            modal.dataset.duration = duration;
+            modal.dataset.reward = reward;
+        }
+        
+        // Open website ad modal
+        function openWebsiteAdModal(adId, duration, reward) {
+            document.getElementById('website-time-required').textContent = duration;
+            document.getElementById('website-reward-amount').textContent = reward;
+            document.getElementById('website-timer').textContent = duration;
+            
+            const modal = document.getElementById('website-modal');
+            modal.classList.remove('hidden');
+            
+            // Store ad info for later use
+            modal.dataset.adId = adId;
+            modal.dataset.duration = duration;
+            modal.dataset.reward = reward;
+        }
+        
+        // Start video ad
+        function startVideoAd() {
+            const modal = document.getElementById('video-modal');
+            const adId = modal.dataset.adId;
+            const duration = parseInt(modal.dataset.duration);
+            const reward = parseInt(modal.dataset.reward);
+            
+            const startBtn = document.getElementById('start-video-btn');
+            startBtn.disabled = true;
+            startBtn.textContent = 'Watching...';
+            
+            let timeLeft = duration;
+            const timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('video-timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    completeAdView(adId, 'video', reward);
+                    modal.classList.add('hidden');
+                    startBtn.disabled = false;
+                    startBtn.textContent = 'Start Watching';
+                }
+            }, 1000);
+        }
+        
+        // Open website in new tab
+        function openWebsite() {
+            const modal = document.getElementById('website-modal');
+            const adId = modal.dataset.adId;
+            
+            // In a real app, you would get the actual URL from the ad data
+            window.open('https://example.com', '_blank');
+        }
+        
+        // Start website timer
+        function startWebsiteTimer() {
+            const modal = document.getElementById('website-modal');
+            const adId = modal.dataset.adId;
+            const duration = parseInt(modal.dataset.duration);
+            const reward = parseInt(modal.dataset.reward);
+            
+            const startBtn = document.getElementById('start-website-btn');
+            startBtn.disabled = true;
+            startBtn.textContent = 'Counting...';
+            
+            let timeLeft = duration;
+            const timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('website-timer').textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    completeAdView(adId, 'website', reward);
+                    modal.classList.add('hidden');
+                    startBtn.disabled = false;
+                    startBtn.textContent = 'Start Timer';
+                }
+            }, 1000);
+        }
+        
+        // Complete ad view and reward user
+        async function completeAdView(adId, type, reward) {
+            // Check daily limit
+            const today = new Date().toISOString().split('T')[0];
+            const lastAdDate = userData.lastAdWatchDate || today;
+            let dailyCount = userData.dailyAdCount || 0;
+            
+            if (lastAdDate !== today) {
+                dailyCount = 0;
+            }
+            
+            if (dailyCount >= appConfig.dailyAdLimit) {
+                showAlert(`You've reached your daily limit of ${appConfig.dailyAdLimit} ads.`);
+                return;
+            }
+            
+            // Update ad counters
+            const adRef = database.ref(`${type}Ads/${adId}`);
+            const adSnapshot = await adRef.once('value');
+            
+            if (!adSnapshot.exists()) {
+                showAlert("This ad is no longer available.");
+                return;
+            }
+            
+            const ad = adSnapshot.val();
+            const viewsRemaining = type === 'video' ? ad.viewsRemaining : ad.visitsRemaining;
+            
+            if (viewsRemaining <= 0) {
+                showAlert("This ad has reached its limit.");
+                return;
+            }
+            
+            // Update ad
+            await adRef.update({
+                viewsRemaining: type === 'video' ? viewsRemaining - 1 : ad.viewsRemaining,
+                visitsRemaining: type === 'website' ? viewsRemaining - 1 : ad.visitsRemaining,
+                totalViews: (ad.totalViews || 0) + 1
+            });
+            
+            // Update user
+            const userRef = database.ref('users/' + currentUser.uid);
+            await userRef.update({
+                balance: userData.balance + reward,
+                dailyAdCount: dailyCount + 1,
+                lastAdWatchDate: today
+            });
+            
+            userData.balance += reward;
+            userData.dailyAdCount = dailyCount + 1;
+            userData.lastAdWatchDate = today;
+            
+            updateUI();
+            showAlert(`You earned ${reward} coins!`);
+            
+            // Check if this completes a task for referral progress
+            await checkReferralTaskCompletion();
+        }
+        
+        // Update user balance
+        function updateUserBalance(amount, description) {
+            // This would typically update the UI and send to server
+            userData.balance += amount;
+            updateUI();
+            
+            // Record transaction
+            recordTransaction(amount, description, 'credit');
+        }
+        
+        // Record transaction
+        async function recordTransaction(amount, description, type) {
+            if (!currentUser) return;
+            
+            try {
+                const transactionsRef = database.ref('transactions/' + currentUser.uid);
+                const newTransactionRef = transactionsRef.push();
+                
+                await newTransactionRef.set({
+                    amount: amount,
+                    description: description,
+                    type: type,
+                    date: Date.now(),
+                    balance: userData.balance
+                });
+            } catch (error) {
+                console.error("Error recording transaction:", error);
+            }
+        }
+        
+        // Update withdrawal calculation
+        function updateWithdrawalCalculation() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value) || 0;
+            const fee = amount * appConfig.platformFee;
+            const amountAfterFee = amount - fee;
+            const cashValue = (amountAfterFee * appConfig.coinValue).toFixed(2);
+            const feeCash = (fee * appConfig.coinValue).toFixed(2);
+            
+            withdrawalAmountAfterFeeEl.textContent = cashValue;
+            withdrawalFeeEl.textContent = feeCash;
+        }
+        
+        // Handle withdrawal request
+        async function handleWithdrawal() {
+            const amount = parseInt(document.getElementById('withdraw-amount').value) || 0;
+            const method = document.getElementById('withdraw-method').value;
+            const details = document.getElementById('payment-detail-input').value;
+            
+            if (amount < appConfig.minWithdrawal) {
+                showAlert(`Minimum withdrawal is ${appConfig.minWithdrawal} coins.`);
+                return;
+            }
+            
+            if (amount > userData.balance) {
+                showAlert("Insufficient balance.");
+                return;
+            }
+            
+            if (!details) {
+                showAlert("Please enter payment details.");
+                return;
+            }
+            
+            loader.style.display = 'flex';
+            
+            try {
+                // Create withdrawal request
+                const withdrawalsRef = database.ref('withdrawals/' + currentUser.uid);
+                const newWithdrawalRef = withdrawalsRef.push();
+                
+                const withdrawalData = {
+                    amount: amount,
+                    method: method,
+                    details: details,
+                    status: 'pending',
+                    date: Date.now(),
+                    fee: amount * appConfig.platformFee,
+                    netAmount: amount - (amount * appConfig.platformFee)
+                };
+                
+                await newWithdrawalRef.set(withdrawalData);
+                
+                // Update user balance
+                const userRef = database.ref('users/' + currentUser.uid);
+                await userRef.update({
+                    balance: userData.balance - amount
+                });
+                
+                userData.balance -= amount;
+                updateUI();
+                
+                showAlert("Withdrawal request submitted successfully!");
+                document.getElementById('withdraw-amount').value = '';
+                
+                // Reload withdrawal history
+                loadWithdrawalHistory();
+                
+            } catch (error) {
+                console.error("Error processing withdrawal:", error);
+                showAlert("Error processing withdrawal.");
+            }
+            
+            loader.style.display = 'none';
+        }
+        
+        // Load withdrawal history
+        async function loadWithdrawalHistory() {
+            if (!currentUser) return;
+            
+            try {
+                const withdrawalsRef = database.ref('withdrawals/' + currentUser.uid).orderByChild('date').limitToLast(10);
+                const snapshot = await withdrawalsRef.once('value');
+                
+                const container = document.getElementById('withdrawal-history-list');
+                container.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600 text-center">No withdrawal history.</p>';
+                    return;
+                }
+                
+                const withdrawals = [];
+                snapshot.forEach(childSnapshot => {
+                    withdrawals.push({
+                        id: childSnapshot.key,
+                        ...childSnapshot.val()
+                    });
+                });
+                
+                // Reverse to show latest first
+                withdrawals.reverse().forEach(withdrawal => {
+                    const element = document.createElement('div');
+                    element.className = 'card-bg p-3 rounded-lg';
+                    
+                    const date = new Date(withdrawal.date).toLocaleDateString();
+                    const amount = (withdrawal.netAmount * appConfig.coinValue).toFixed(2);
+                    
+                    element.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold">₹${amount}</p>
+                                <p class="text-sm text-gray-600">${withdrawal.method} • ${date}</p>
+                            </div>
+                            <span class="px-2 py-1 rounded-full text-xs ${withdrawal.status === 'completed' ? 'bg-green-100 text-green-800' : 
+                                withdrawal.status === 'pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}">
+                                ${withdrawal.status}
+                            </span>
+                        </div>
+                    `;
+                    
+                    container.appendChild(element);
+                });
+            } catch (error) {
+                console.error("Error loading withdrawal history:", error);
+            }
+        }
+        
+        // Copy referral code
+        function copyReferralCode() {
+            const code = userData.referralCode;
+            navigator.clipboard.writeText(code).then(() => {
+                showAlert("Referral code copied to clipboard!");
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+        
+        // Share referral code
+        function shareReferralCode() {
+            const code = userData.referralCode;
+            const shareText = `Join CashViv and earn money by watching ads and completing tasks! Use my referral code: ${code}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'CashViv Referral',
+                    text: shareText,
+                    url: window.location.href + '?ref=' + code
+                }).catch(err => {
+                    console.error('Error sharing:', err);
+                });
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showAlert("Referral message copied to clipboard!");
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                });
+            }
+        }
+        
+        // Handle apply referral code
+        async function handleApplyReferralCode() {
+            const code = document.getElementById('enter-referral-code').value.trim();
+            
+            if (!code) {
+                showAlert("Please enter a referral code.");
+                return;
+            }
+            
+            if (userData.referredBy) {
+                showAlert("You've already used a referral code.");
+                return;
+            }
+            
+            loader.style.display = 'flex';
+            
+            try {
+                await applyReferralBonus(code);
+                showAlert("Referral code applied successfully! You received 300 coins.");
+            } catch (error) {
+                showAlert(error.message);
+            }
+            
+            loader.style.display = 'none';
+        }
+        
+        // Apply referral bonus
+        async function applyReferralBonus(code) {
+            // Check if code is valid and not the user's own code
+            if (code === userData.referralCode) {
+                throw new Error("You cannot use your own referral code.");
+            }
+            
+            // Find user with this referral code
+            const usersRef = database.ref('users');
+            const snapshot = await usersRef.orderByChild('referralCode').equalTo(code).once('value');
+            
+            if (!snapshot.exists()) {
+                throw new Error("Invalid referral code.");
+            }
+            
+            // Get the referrer user data
+            let referrerId = null;
+            snapshot.forEach(childSnapshot => {
+                referrerId = childSnapshot.key;
+            });
+            
+            if (!referrerId) {
+                throw new Error("Invalid referral code.");
+            }
+            
+            // Update current user to mark as referred
+            const userRef = database.ref('users/' + currentUser.uid);
+            await userRef.update({
+                referredBy: referrerId
+            });
+            
+            userData.referredBy = referrerId;
+            
+            // Give bonus to new user
+            await userRef.update({
+                balance: userData.balance + appConfig.referralBonus.newUser
+            });
+            
+            userData.balance += appConfig.referralBonus.newUser;
+            
+            // Update referrer's stats
+            const referrerRef = database.ref('users/' + referrerId);
+            const referrerSnapshot = await referrerRef.once('value');
+            const referrerData = referrerSnapshot.val();
+            
+            await referrerRef.update({
+                totalReferrals: (referrerData.totalReferrals || 0) + 1,
+                pendingReferrals: (referrerData.pendingReferrals || 0) + 1
+            });
+            
+            // Create referral progress tracking
+            const referralProgressRef = database.ref('referralProgress/' + referrerId + '/' + currentUser.uid);
+            await referralProgressRef.set({
+                referredUser: currentUser.uid,
+                referredUserName: userData.name || userData.email,
+                joinDate: Date.now(),
+                completedTasks: 0,
+                status: 'pending',
+                rewardGiven: false
+            });
+            
+            updateUI();
+        }
+        
+        // Load referral progress
+        async function loadReferralProgress() {
+            if (!currentUser) return;
+            
+            try {
+                const progressRef = database.ref('referralProgress/' + currentUser.uid);
+                const snapshot = await progressRef.once('value');
+                
+                const container = document.getElementById('referral-progress-list');
+                container.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600 text-center">No referral progress to show yet.</p>';
+                    return;
+                }
+                
+                snapshot.forEach(childSnapshot => {
+                    const progress = childSnapshot.val();
+                    const element = document.createElement('div');
+                    element.className = 'card-bg p-3 rounded-lg';
+                    
+                    const joinDate = new Date(progress.joinDate).toLocaleDateString();
+                    const completed = progress.completedTasks || 0;
+                    const total = appConfig.referralBonus.requiredTasks;
+                    
+                    element.innerHTML = `
+                        <div class="flex justify-between items-center mb-2">
+                            <p class="font-semibold">${progress.referredUserName}</p>
+                            <span class="px-2 py-1 rounded-full text-xs ${progress.status === 'completed' ? 'bg-green-100 text-green-800' : 'bg-blue-100 text-blue-800'}">
+                                ${progress.status === 'completed' ? 'Completed' : `${completed}/${total} Tasks`}
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-600">Joined: ${joinDate}</p>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <div class="bg-primary h-2 rounded-full" style="width: ${(completed/total)*100}%"></div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(element);
+                });
+            } catch (error) {
+                console.error("Error loading referral progress:", error);
+            }
+        }
+        
+        // Check if a completed task should update referral progress
+        async function checkReferralTaskCompletion() {
+            if (!userData.referredBy) return;
+            
+            try {
+                const progressRef = database.ref('referralProgress/' + userData.referredBy + '/' + currentUser.uid);
+                const snapshot = await progressRef.once('value');
+                
+                if (!snapshot.exists()) return;
+                
+                const progress = snapshot.val();
+                const completedTasks = (progress.completedTasks || 0) + 1;
+                
+                await progressRef.update({
+                    completedTasks: completedTasks
+                });
+                
+                // Check if requirements are met for referrer bonus
+                if (completedTasks >= appConfig.referralBonus.requiredTasks && !progress.rewardGiven) {
+                    await grantReferrerBonus(userData.referredBy, currentUser.uid);
+                }
+            } catch (error) {
+                console.error("Error updating referral progress:", error);
+            }
+        }
+        
+        // Grant referrer bonus
+        async function grantReferrerBonus(referrerId, referredUserId) {
+            const referrerRef = database.ref('users/' + referrerId);
+            const referrerSnapshot = await referrerRef.once('value');
+            const referrerData = referrerSnapshot.val();
+            
+            // Update referrer's balance and stats
+            await referrerRef.update({
+                balance: (referrerData.balance || 0) + appConfig.referralBonus.referrer,
+                pendingReferrals: (referrerData.pendingReferrals || 0) - 1,
+                referralEarnings: (referrerData.referralEarnings || 0) + appConfig.referralBonus.referrer
+            });
+            
+            // Update referral progress
+            const progressRef = database.ref('referralProgress/' + referrerId + '/' + referredUserId);
+            await progressRef.update({
+                status: 'completed',
+                rewardGiven: true,
+                rewardDate: Date.now()
+            });
+            
+            // Record transaction for referrer
+            const transactionsRef = database.ref('transactions/' + referrerId);
+            const newTransactionRef = transactionsRef.push();
+            
+            await newTransactionRef.set({
+                amount: appConfig.referralBonus.referrer,
+                description: `Referral bonus for ${userData.name || userData.email}`,
+                type: 'credit',
+                date: Date.now(),
+                balance: (referrerData.balance || 0) + appConfig.referralBonus.referrer
+            });
+            
+            // Send notification to referrer
+            const notificationsRef = database.ref('notifications/' + referrerId);
+            const newNotificationRef = notificationsRef.push();
+            
+            await newNotificationRef.set({
+                title: 'Referral Bonus',
+                message: `You earned ${appConfig.referralBonus.referrer} coins from ${userData.name || userData.email}'s referral!`,
+                date: Date.now(),
+                read: false
+            });
+        }
+        
+        // Save profile
+        async function saveProfile() {
+            const upiId = document.getElementById('profile-upi').value;
+            
+            try {
+                const userRef = database.ref('users/' + currentUser.uid);
+                await userRef.update({
+                    upiId: upiId
+                });
+                
+                userData.upiId = upiId;
+                showAlert("Profile updated successfully!");
+            } catch (error) {
+                console.error("Error saving profile:", error);
+                showAlert("Error saving profile.");
+            }
+        }
+        
+        // Show payment modal
+        function showPaymentModal() {
+            paymentModal.classList.remove('hidden');
+        }
+        
+        // Initiate payment
+        async function initiatePayment() {
+            const amount = parseFloat(paymentAmountInput.value);
+            
+            if (!amount || amount <= 0) {
+                showAlert("Please enter a valid amount.");
+                return;
+            }
+            
+            loader.style.display = 'flex';
+            
+            try {
+                // In a real app, this would integrate with a payment gateway
+                // For demo purposes, we'll just add the amount to the ad balance
+                
+                const userRef = database.ref('users/' + currentUser.uid);
+                await userRef.update({
+                    adBalance: (userData.adBalance || 0) + amount
+                });
+                
+                userData.adBalance = (userData.adBalance || 0) + amount;
+                
+                // Record transaction
+                const transactionsRef = database.ref('transactions/' + currentUser.uid);
+                const newTransactionRef = transactionsRef.push();
+                
+                await newTransactionRef.set({
+                    amount: amount,
+                    description: "Added funds to ad wallet",
+                    type: 'credit',
+                    date: Date.now(),
+                    balance: userData.adBalance
+                });
+                
+                showAlert(`₹${amount} added to your ad wallet successfully!`);
+                paymentModal.classList.add('hidden');
+                paymentAmountInput.value = '';
+                
+                updateUI();
+            } catch (error) {
+                console.error("Error processing payment:", error);
+                showAlert("Error processing payment.");
+            }
+            
+            loader.style.display = 'none';
         }
         
         // Calculate video ad cost
         function calculateVideoAdCost() {
             const duration = parseInt(videoDurationSelect.value);
             const views = parseInt(videoViewsInput.value) || 0;
+            
             const costPerView = appConfig.videoAdRates[duration] || 20;
             const totalCost = costPerView * views;
             
@@ -1576,6 +2000,7 @@
         function calculateWebsiteAdCost() {
             const duration = parseInt(websiteDurationSelect.value);
             const visits = parseInt(websiteVisitsInput.value) || 0;
+            
             const costPerVisit = appConfig.websiteAdRates[duration] || 20;
             const totalCost = costPerVisit * visits;
             
@@ -1583,435 +2008,271 @@
             websiteTotalCostEl.textContent = `${totalCost} coins`;
         }
         
-        // Load video ads (excluding user's own campaigns and already completed today)
-        async function loadVideoAds() {
-            const container = document.getElementById('video-ads-container');
-            container.innerHTML = '<p class="text-gray-600">Loading videos...</p>';
+        // Create video ad
+        async function createVideoAd() {
+            const url = document.getElementById('video-url').value;
+            const duration = parseInt(videoDurationSelect.value);
+            const views = parseInt(videoViewsInput.value);
+            const paymentMethod = document.querySelector('input[name="video-payment"]:checked').value;
+            
+            if (!url || !views) {
+                showAlert("Please fill all fields.");
+                return;
+            }
+            
+            const costPerView = appConfig.videoAdRates[duration] || 20;
+            const totalCost = costPerView * views;
+            
+            // Check balance
+            let balance = 0;
+            if (paymentMethod === 'adBalance') {
+                balance = userData.adBalance || 0;
+                if (totalCost > balance * (1/appConfig.coinValue)) {
+                    showAlert("Insufficient ad balance. Please add funds.");
+                    return;
+                }
+            } else {
+                balance = userData.balance || 0;
+                if (totalCost > balance) {
+                    showAlert("Insufficient coin balance.");
+                    return;
+                }
+            }
+            
+            loader.style.display = 'flex';
             
             try {
-                const videoAdsRef = database.ref('videoAds').orderByChild('status').equalTo('active');
-                const snapshot = await videoAdsRef.limitToLast(10).once('value');
+                // Create ad
+                const adsRef = database.ref('videoAds');
+                const newAdRef = adsRef.push();
                 
-                if (!snapshot.exists()) {
-                    container.innerHTML = '<p class="text-gray-600">No videos available at the moment.</p>';
-                    return;
-                }
+                const adId = newAdRef.key;
                 
-                container.innerHTML = '';
-                const videoAds = [];
-                const today = new Date().toISOString().split('T')[0];
-                
-                snapshot.forEach(childSnapshot => {
-                    const ad = childSnapshot.val();
-                    // Exclude user's own campaigns and those already completed today
-                    if (ad.advertiserId !== currentUser.uid && 
-                        (!userData.completedCampaigns || !userData.completedCampaigns[ad.id] || userData.completedCampaigns[ad.id] !== today)) {
-                        videoAds.push(ad);
-                    }
+                await newAdRef.set({
+                    id: adId,
+                    url: url,
+                    duration: duration,
+                    viewsRequested: views,
+                    viewsRemaining: views,
+                    totalViews: 0,
+                    createdBy: currentUser.uid,
+                    createdAt: Date.now(),
+                    status: 'active'
                 });
                 
-                if (videoAds.length === 0) {
-                    container.innerHTML = '<p class="text-gray-600">No videos available at the moment.</p>';
-                    return;
-                }
+                // Deduct cost from balance
+                const userRef = database.ref('users/' + currentUser.uid);
                 
-                videoAds.forEach(ad => {
-                    const adElement = document.createElement('div');
-                    adElement.className = 'card-bg p-3 rounded-lg flex items-center justify-between campaign-card';
-                    adElement.innerHTML = `
-                        <div class="flex items-center space-x-3">
-                            <span class="text-3xl">🎬</span>
-                            <div>
-                                <h3 class="font-semibold">${ad.title}</h3>
-                                <p class="text-xs text-gray-600">Earn ${ad.reward} coins</p>
-                            </div>
-                        </div>
-                        <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn watch-video-btn" data-id="${ad.id}" data-url="${ad.videoUrl}" data-time="${ad.watchTime}" data-reward="${ad.reward}">
-                            Watch
-                        </button>
-                    `;
-                    
-                    container.appendChild(adElement);
-                });
-                
-                // Add event listeners to watch buttons
-                document.querySelectorAll('.watch-video-btn').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const adId = e.target.dataset.id;
-                        const videoUrl = e.target.dataset.url;
-                        const watchTime = e.target.dataset.time;
-                        const reward = e.target.dataset.reward;
-                        
-                        openVideoAd(adId, videoUrl, watchTime, reward);
+                if (paymentMethod === 'adBalance') {
+                    const costInRupees = totalCost * appConfig.coinValue;
+                    await userRef.update({
+                        adBalance: (userData.adBalance || 0) - costInRupees
                     });
-                });
-            } catch (error) {
-                console.error("Error loading video ads:", error);
-                container.innerHTML = '<p class="text-warning">Error loading videos.</p>';
-            }
-        }
-        
-        // Open video ad
-        function openVideoAd(adId, videoUrl, watchTime, reward) {
-            const modal = document.getElementById('video-modal');
-            const timerEl = document.getElementById('video-timer');
-            const timeRequiredEl = document.getElementById('video-time-required');
-            const rewardAmountEl = document.getElementById('video-reward-amount');
-            
-            timeRequiredEl.textContent = watchTime;
-            rewardAmountEl.textContent = reward;
-            timerEl.textContent = watchTime;
-            
-            modal.classList.remove('hidden');
-            
-            // Store ad data for later use
-            modal.dataset.adId = adId;
-            modal.dataset.videoUrl = videoUrl;
-            modal.dataset.watchTime = watchTime;
-            modal.dataset.reward = reward;
-        }
-        
-        // Start video ad
-        function startVideoAd() {
-            const modal = document.getElementById('video-modal');
-            const adId = modal.dataset.adId;
-            const videoUrl = modal.dataset.videoUrl;
-            const watchTime = parseInt(modal.dataset.watchTime);
-            const reward = parseInt(modal.dataset.reward);
-            
-            const timerEl = document.getElementById('video-timer');
-            const startBtn = document.getElementById('start-video-btn');
-            
-            startBtn.disabled = true;
-            startBtn.textContent = 'Watching...';
-            
-            // Extract YouTube video ID
-            const videoId = videoUrl.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
-            
-            if (videoId) {
-                const playerDiv = document.getElementById('video-player');
-                playerDiv.innerHTML = `
-                    <iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId[1]}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-                `;
-            }
-            
-            // Start countdown timer
-            let timeLeft = watchTime;
-            const countdown = setInterval(() => {
-                timeLeft--;
-                timerEl.textContent = timeLeft;
-                
-                if (timeLeft <= 0) {
-                    clearInterval(countdown);
-                    completeVideoAd(adId, reward);
-                }
-            }, 1000);
-        }
-        
-        // Complete video ad and reward user
-        async function completeVideoAd(adId, reward) {
-            try {
-                // Update user balance
-                await updateBalance(reward);
-                
-                // Update ad views count and check if campaign is complete
-                const adRef = database.ref('videoAds/' + adId);
-                const adSnapshot = await adRef.once('value');
-                const adData = adSnapshot.val();
-                
-                const newViews = (adData.views || 0) + 1;
-                const newSpent = (adData.spentBudget || 0) + (adData.budgetPerView || 0);
-                
-                let updates = {
-                    views: newViews,
-                    spentBudget: newSpent
-                };
-                
-                // Check if campaign is complete
-                if (newViews >= adData.totalViews) {
-                    updates.status = 'completed';
-                }
-                
-                await adRef.update(updates);
-                
-                // Mark this campaign as completed for today
-                const today = new Date().toISOString().split('T')[0];
-                const completedCampaigns = userData.completedCampaigns || {};
-                completedCampaigns[adId] = today;
-                
-                await database.ref('users/' + currentUser.uid).update({
-                    completedCampaigns: completedCampaigns
-                });
-                
-                userData.completedCampaigns = completedCampaigns;
-                
-                // Update user's daily ad count
-                let dailyAdCount = userData.dailyAdCount || 0;
-                
-                if (userData.lastAdWatchDate !== today) {
-                    dailyAdCount = 0;
-                }
-                
-                await database.ref('users/' + currentUser.uid).update({
-                    dailyAdCount: dailyAdCount + 1,
-                    lastAdWatchDate: today
-                });
-                
-                userData.dailyAdCount = dailyAdCount + 1;
-                userData.lastAdWatchDate = today;
-                
-                showAlert(`Congratulations! You earned ${reward} coins.`);
-                document.getElementById('video-modal').classList.add('hidden');
-            } catch (error) {
-                console.error("Error completing video ad:", error);
-                showAlert("Error completing video ad.");
-            }
-        }
-        
-        // Load website ads (excluding user's own campaigns and already completed today)
-        async function loadWebsiteAds() {
-            const container = document.getElementById('website-ads-container');
-            container.innerHTML = '<p class="text-gray-600">Loading websites...</p>';
-            
-            try {
-                const websiteAdsRef = database.ref('websiteAds').orderByChild('status').equalTo('active');
-                const snapshot = await websiteAdsRef.limitToLast(10).once('value');
-                
-                if (!snapshot.exists()) {
-                    container.innerHTML = '<p class="text-gray-600">No websites available at the moment.</p>';
-                    return;
-                }
-                
-                container.innerHTML = '';
-                const websiteAds = [];
-                const today = new Date().toISOString().split('T')[0];
-                
-                snapshot.forEach(childSnapshot => {
-                    const ad = childSnapshot.val();
-                    // Exclude user's own campaigns and those already completed today
-                    if (ad.advertiserId !== currentUser.uid && 
-                        (!userData.completedCampaigns || !userData.completedCampaigns[ad.id] || userData.completedCampaigns[ad.id] !== today)) {
-                        websiteAds.push(ad);
-                    }
-                });
-                
-                if (websiteAds.length === 0) {
-                    container.innerHTML = '<p class="text-gray-600">No websites available at the moment.</p>';
-                    return;
-                }
-                
-                websiteAds.forEach(ad => {
-                    const adElement = document.createElement('div');
-                    adElement.className = 'card-bg p-3 rounded-lg flex items-center justify-between campaign-card';
-                    adElement.innerHTML = `
-                        <div class="flex items-center space-x-3">
-                            <span class="text-3xl">🌐</span>
-                            <div>
-                                <h3 class="font-semibold">${ad.title}</h3>
-                                <p class="text-xs text-gray-600">Earn ${ad.reward} coins</p>
-                            </div>
-                        </div>
-                        <button class="bg-primary text-white font-bold px-4 py-2 rounded-lg text-sm btn visit-website-btn" data-id="${ad.id}" data-url="${ad.websiteUrl}" data-time="${ad.visitTime}" data-reward="${ad.reward}">
-                            Visit
-                        </button>
-                    `;
-                    
-                    container.appendChild(adElement);
-                });
-                
-                // Add event listeners to visit buttons
-                document.querySelectorAll('.visit-website-btn').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const adId = e.target.dataset.id;
-                        const websiteUrl = e.target.dataset.url;
-                        const visitTime = e.target.dataset.time;
-                        const reward = e.target.dataset.reward;
-                        
-                        openWebsiteAd(adId, websiteUrl, visitTime, reward);
+                    userData.adBalance = (userData.adBalance || 0) - costInRupees;
+                } else {
+                    await userRef.update({
+                        balance: (userData.balance || 0) - totalCost
                     });
-                });
-            } catch (error) {
-                console.error("Error loading website ads:", error);
-                container.innerHTML = '<p class="text-warning">Error loading websites.</p>';
-            }
-        }
-        
-        // Open website ad
-        function openWebsiteAd(adId, websiteUrl, visitTime, reward) {
-            const modal = document.getElementById('website-modal');
-            const timerEl = document.getElementById('website-timer');
-            const timeRequiredEl = document.getElementById('website-time-required');
-            const rewardAmountEl = document.getElementById('website-reward-amount');
-            
-            timeRequiredEl.textContent = visitTime;
-            rewardAmountEl.textContent = reward;
-            timerEl.textContent = visitTime;
-            
-            modal.classList.remove('hidden');
-            
-            // Store ad data for later use
-            modal.dataset.adId = adId;
-            modal.dataset.websiteUrl = websiteUrl;
-            modal.dataset.visitTime = visitTime;
-            modal.dataset.reward = reward;
-        }
-        
-        // Open website in new tab
-        function openWebsite() {
-            const websiteUrl = document.getElementById('website-modal').dataset.websiteUrl;
-            window.open(websiteUrl, '_blank');
-        }
-        
-        // Start website timer
-        function startWebsiteTimer() {
-            const modal = document.getElementById('website-modal');
-            const adId = modal.dataset.adId;
-            const visitTime = parseInt(modal.dataset.visitTime);
-            const reward = parseInt(modal.dataset.reward);
-            
-            const timerEl = document.getElementById('website-timer');
-            const startBtn = document.getElementById('start-website-btn');
-            const openBtn = document.getElementById('open-website-btn');
-            
-            startBtn.disabled = true;
-            openBtn.disabled = true;
-            startBtn.textContent = 'Counting...';
-            
-            // Start countdown timer
-            let timeLeft = visitTime;
-            const countdown = setInterval(() => {
-                timeLeft--;
-                timerEl.textContent = timeLeft;
-                
-                if (timeLeft <= 0) {
-                    clearInterval(countdown);
-                    completeWebsiteAd(adId, reward);
+                    userData.balance = (userData.balance || 0) - totalCost;
                 }
-            }, 1000);
-        }
-        
-        // Complete website ad and reward user
-        async function completeWebsiteAd(adId, reward) {
-            try {
-                // Update user balance
-                await updateBalance(reward);
-                
-                // Update ad visits count and check if campaign is complete
-                const adRef = database.ref('websiteAds/' + adId);
-                const adSnapshot = await adRef.once('value');
-                const adData = adSnapshot.val();
-                
-                const newVisits = (adData.visits || 0) + 1;
-                const newSpent = (adData.spentBudget || 0) + (adData.budgetPerVisit || 0);
-                
-                let updates = {
-                    visits: newVisits,
-                    spentBudget: newSpent
-                };
-                
-                // Check if campaign is complete
-                if (newVisits >= adData.totalVisits) {
-                    updates.status = 'completed';
-                }
-                
-                await adRef.update(updates);
-                
-                // Mark this campaign as completed for today
-                const today = new Date().toISOString().split('T')[0];
-                const completedCampaigns = userData.completedCampaigns || {};
-                completedCampaigns[adId] = today;
-                
-                await database.ref('users/' + currentUser.uid).update({
-                    completedCampaigns: completedCampaigns
-                });
-                
-                userData.completedCampaigns = completedCampaigns;
-                
-                // Update user's daily ad count
-                const todayDate = new Date().toISOString().split('T')[0];
-                let dailyAdCount = userData.dailyAdCount || 0;
-                
-                if (userData.lastAdWatchDate !== todayDate) {
-                    dailyAdCount = 0;
-                }
-                
-                await database.ref('users/' + currentUser.uid).update({
-                    dailyAdCount: dailyAdCount + 1,
-                    lastAdWatchDate: todayDate
-                });
-                
-                userData.dailyAdCount = dailyAdCount + 1;
-                userData.lastAdWatchDate = todayDate;
-                
-                showAlert(`Congratulations! You earned ${reward} coins.`);
-                document.getElementById('website-modal').classList.add('hidden');
-            } catch (error) {
-                console.error("Error completing website ad:", error);
-                showAlert("Error completing website visit.");
-            }
-        }
-        
-        // Show payment modal
-        function showPaymentModal() {
-            paymentModal.classList.remove('hidden');
-        }
-        
-        // Initiate payment
-        function initiatePayment() {
-            const amount = parseFloat(paymentAmountInput.value);
-            
-            if (!amount || amount <= 0) {
-                return showAlert("Please enter a valid amount.");
-            }
-            
-            // Here you would integrate with PayU payment gateway
-            // For demonstration, we'll simulate a successful payment
-            simulatePayment(amount);
-        }
-        
-        // Simulate payment (replace with actual PayU integration)
-        function simulatePayment(amount) {
-            showAlert("Redirecting to payment gateway...");
-            
-            // Simulate payment processing
-            setTimeout(async () => {
-                // In a real implementation, you would verify the payment with PayU's webhook
-                // For demonstration, we'll assume payment was successful
-                
-                // Update advertiser balance
-                const newAdBalance = (userData.adBalance || 0) + amount;
-                
-                await database.ref('users/' + currentUser.uid).update({
-                    adBalance: newAdBalance
-                });
-                
-                userData.adBalance = newAdBalance;
                 
                 // Record transaction
-                const transactionId = database.ref().child('transactions').push().key;
-                const transactionData = {
-                    id: transactionId,
-                    userId: currentUser.uid,
-                    type: 'deposit',
-                    amount: amount,
-                    status: 'completed',
-                    createdAt: Date.now()
-                };
+                const transactionsRef = database.ref('transactions/' + currentUser.uid);
+                const newTransactionRef = transactionsRef.push();
                 
-                await database.ref('transactions/' + transactionId).set(transactionData);
+                await newTransactionRef.set({
+                    amount: paymentMethod === 'adBalance' ? -costInRupees : -totalCost,
+                    description: `Created video ad campaign: ${views} views`,
+                    type: 'debit',
+                    date: Date.now(),
+                    balance: paymentMethod === 'adBalance' ? userData.adBalance : userData.balance
+                });
+                
+                showAlert("Video ad campaign created successfully!");
+                
+                // Reset form
+                document.getElementById('video-url').value = '';
+                document.getElementById('video-views').value = '';
                 
                 updateUI();
-                paymentModal.classList.add('hidden');
-                paymentAmountInput.value = '';
+                loadActiveCampaigns();
                 
-                showAlert(`Payment successful! ₹${amount} has been added to your ad wallet.`);
-            }, 2000);
+            } catch (error) {
+                console.error("Error creating video ad:", error);
+                showAlert("Error creating video ad.");
+            }
+            
+            loader.style.display = 'none';
         }
         
-        // Toggle transaction history visibility
-        function toggleTransactionHistory() {
+        // Create website ad
+        async function createWebsiteAd() {
+            const url = document.getElementById('website-url').value;
+            const duration = parseInt(websiteDurationSelect.value);
+            const visits = parseInt(websiteVisitsInput.value);
+            const paymentMethod = document.querySelector('input[name="website-payment"]:checked').value;
+            
+            if (!url || !visits) {
+                showAlert("Please fill all fields.");
+                return;
+            }
+            
+            const costPerVisit = appConfig.websiteAdRates[duration] || 20;
+            const totalCost = costPerVisit * visits;
+            
+            // Check balance
+            let balance = 0;
+            if (paymentMethod === 'adBalance') {
+                balance = userData.adBalance || 0;
+                if (totalCost > balance * (1/appConfig.coinValue)) {
+                    showAlert("Insufficient ad balance. Please add funds.");
+                    return;
+                }
+            } else {
+                balance = userData.balance || 0;
+                if (totalCost > balance) {
+                    showAlert("Insufficient coin balance.");
+                    return;
+                }
+            }
+            
+            loader.style.display = 'flex';
+            
+            try {
+                // Create ad
+                const adsRef = database.ref('websiteAds');
+                const newAdRef = adsRef.push();
+                
+                const adId = newAdRef.key;
+                
+                await newAdRef.set({
+                    id: adId,
+                    url: url,
+                    duration: duration,
+                    visitsRequested: visits,
+                    visitsRemaining: visits,
+                    totalVisits: 0,
+                    createdBy: currentUser.uid,
+                    createdAt: Date.now(),
+                    status: 'active'
+                });
+                
+                // Deduct cost from balance
+                const userRef = database.ref('users/' + currentUser.uid);
+                
+                if (paymentMethod === 'adBalance') {
+                    const costInRupees = totalCost * appConfig.coinValue;
+                    await userRef.update({
+                        adBalance: (userData.adBalance || 0) - costInRupees
+                    });
+                    userData.adBalance = (userData.adBalance || 0) - costInRupees;
+                } else {
+                    await userRef.update({
+                        balance: (userData.balance || 0) - totalCost
+                    });
+                    userData.balance = (userData.balance || 0) - totalCost;
+                }
+                
+                // Record transaction
+                const transactionsRef = database.ref('transactions/' + currentUser.uid);
+                const newTransactionRef = transactionsRef.push();
+                
+                await newTransactionRef.set({
+                    amount: paymentMethod === 'adBalance' ? -costInRupees : -totalCost,
+                    description: `Created website ad campaign: ${visits} visits`,
+                    type: 'debit',
+                    date: Date.now(),
+                    balance: paymentMethod === 'adBalance' ? userData.adBalance : userData.balance
+                });
+                
+                showAlert("Website ad campaign created successfully!");
+                
+                // Reset form
+                document.getElementById('website-url').value = '';
+                document.getElementById('website-visits').value = '';
+                
+                updateUI();
+                loadActiveCampaigns();
+                
+            } catch (error) {
+                console.error("Error creating website ad:", error);
+                showAlert("Error creating website ad.");
+            }
+            
+            loader.style.display = 'none';
+        }
+        
+        // Load active campaigns
+        async function loadActiveCampaigns() {
+            if (!currentUser) return;
+            
+            try {
+                // Load video campaigns
+                const videoAdsRef = database.ref('videoAds').orderByChild('createdBy').equalTo(currentUser.uid);
+                const videoSnapshot = await videoAdsRef.once('value');
+                
+                // Load website campaigns
+                const websiteAdsRef = database.ref('websiteAds').orderByChild('createdBy').equalTo(currentUser.uid);
+                const websiteSnapshot = await websiteAdsRef.once('value');
+                
+                const container = document.getElementById('active-campaigns-list');
+                container.innerHTML = '';
+                
+                if (!videoSnapshot.exists() && !websiteSnapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600 text-center">No active campaigns.</p>';
+                    return;
+                }
+                
+                // Add video campaigns
+                videoSnapshot.forEach(childSnapshot => {
+                    const ad = childSnapshot.val();
+                    const element = createCampaignElement(ad, 'video');
+                    container.appendChild(element);
+                });
+                
+                // Add website campaigns
+                websiteSnapshot.forEach(childSnapshot => {
+                    const ad = childSnapshot.val();
+                    const element = createCampaignElement(ad, 'website');
+                    container.appendChild(element);
+                });
+            } catch (error) {
+                console.error("Error loading active campaigns:", error);
+            }
+        }
+        
+        // Create campaign element
+        function createCampaignElement(ad, type) {
+            const element = document.createElement('div');
+            element.className = 'card-bg p-3 rounded-lg';
+            
+            const created = new Date(ad.createdAt).toLocaleDateString();
+            const remaining = type === 'video' ? ad.viewsRemaining : ad.visitsRemaining;
+            const total = type === 'video' ? ad.viewsRequested : ad.visitsRequested;
+            const completed = total - remaining;
+            const progress = (completed / total) * 100;
+            
+            element.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <h4 class="font-semibold">${type === 'video' ? 'Video' : 'Website'} Ad</h4>
+                    <span class="px-2 py-1 rounded-full text-xs ${ad.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'}">
+                        ${ad.status}
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600 mb-2">Created: ${created}</p>
+                <p class="text-sm text-gray-600 mb-2">Progress: ${completed}/${total} ${type === 'video' ? 'views' : 'visits'}</p>
+                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+                    <div class="bg-primary h-2 rounded-full" style="width: ${progress}%"></div>
+                </div>
+            `;
+            
+            return element;
+        }
+        
+        // Toggle transaction history
+        async function toggleTransactionHistory() {
             if (transactionHistoryList.classList.contains('hidden')) {
-                loadTransactionHistory();
+                await loadTransactionHistory();
                 transactionHistoryList.classList.remove('hidden');
                 viewTransactionHistoryBtn.textContent = 'Hide Transaction History';
             } else {
@@ -2022,354 +2283,124 @@
         
         // Load transaction history
         async function loadTransactionHistory() {
-            transactionHistoryList.innerHTML = '<p class="text-gray-600">Loading transactions...</p>';
-            
-            try {
-                const transactionsRef = database.ref('transactions').orderByChild('userId').equalTo(currentUser.uid);
-                const snapshot = await transactionsRef.once('value');
-                
-                if (!snapshot.exists()) {
-                    transactionHistoryList.innerHTML = '<p class="text-gray-600">No transactions found.</p>';
-                    return;
-                }
-                
-                transactionHistoryList.innerHTML = '';
-                const transactions = [];
-                
-                snapshot.forEach(childSnapshot => {
-                    transactions.push(childSnapshot.val());
-                });
-                
-                transactions.sort((a, b) => b.createdAt - a.createdAt);
-                
-                transactions.forEach(transaction => {
-                    const date = new Date(transaction.createdAt).toLocaleDateString();
-                    const amountColor = transaction.type === 'deposit' ? 'text-green-600' : 'text-red-600';
-                    const amountSign = transaction.type === 'deposit' ? '+' : '-';
-                    
-                    transactionHistoryList.innerHTML += `
-                        <div class="card-bg p-3 rounded-lg">
-                            <div class="flex justify-between items-center mb-1">
-                                <h3 class="font-semibold capitalize">${transaction.type}</h3>
-                                <span class="font-bold ${amountColor}">${amountSign}₹${transaction.amount}</span>
-                            </div>
-                            <div class="flex justify-between items-center">
-                                <p class="text-sm text-gray-600">Status: <span class="capitalize">${transaction.status}</span></p>
-                                <p class="text-xs text-gray-600">${date}</p>
-                            </div>
-                        </div>
-                    `;
-                });
-            } catch (error) {
-                console.error("Error loading transactions:", error);
-                transactionHistoryList.innerHTML = '<p class="text-warning">Error loading transactions.</p>';
-            }
-        }
-        
-        // Create video ad (with balance validation)
-        async function createVideoAd() {
-            const videoUrl = document.getElementById('video-url').value;
-            const duration = parseInt(videoDurationSelect.value);
-            const views = parseInt(videoViewsInput.value);
-            const paymentMethod = document.querySelector('input[name="video-payment"]:checked').value;
-            
-            if (!videoUrl || !views) {
-                return showAlert("Please fill all fields.");
-            }
-            
-            const costPerView = appConfig.videoAdRates[duration] || 20;
-            const totalCost = costPerView * views;
-            
-            // Check if user has enough balance
-            if (paymentMethod === 'adBalance') {
-                const requiredBalance = totalCost * appConfig.coinValue;
-                if (userData.adBalance < requiredBalance) {
-                    return showAlert(`Insufficient balance in your ad wallet. You need ₹${requiredBalance.toFixed(2)} but have ₹${userData.adBalance.toFixed(2)}.`);
-                }
-            } else {
-                if (userData.balance < totalCost) {
-                    return showAlert(`Insufficient coins in your main balance. You need ${totalCost} coins but have ${userData.balance}.`);
-                }
-            }
-            
-            try {
-                const adId = database.ref().child('videoAds').push().key;
-                
-                const videoAdData = {
-                    id: adId,
-                    advertiserId: currentUser.uid,
-                    videoUrl: videoUrl,
-                    title: "User Video Ad",
-                    reward: costPerView,
-                    watchTime: duration,
-                    budgetPerView: costPerView,
-                    totalViews: views,
-                    totalBudget: totalCost,
-                    spentBudget: 0,
-                    views: 0,
-                    status: "active",
-                    createdAt: Date.now()
-                };
-                
-                await database.ref('videoAds/' + adId).set(videoAdData);
-                
-                // Deduct from appropriate balance
-                if (paymentMethod === 'adBalance') {
-                    const newAdBalance = userData.adBalance - (totalCost * appConfig.coinValue);
-                    await database.ref('users/' + currentUser.uid).update({
-                        adBalance: newAdBalance
-                    });
-                    userData.adBalance = newAdBalance;
-                } else {
-                    await updateBalance(-totalCost);
-                }
-                
-                // Record transaction
-                const transactionId = database.ref().child('transactions').push().key;
-                const transactionData = {
-                    id: transactionId,
-                    userId: currentUser.uid,
-                    type: 'campaign',
-                    amount: totalCost,
-                    description: 'Video Ad Campaign',
-                    status: 'completed',
-                    createdAt: Date.now()
-                };
-                
-                await database.ref('transactions/' + transactionId).set(transactionData);
-                
-                updateUI();
-                
-                showAlert("Video ad created successfully!");
-                
-                // Clear form
-                document.getElementById('video-url').value = '';
-                document.getElementById('video-views').value = '';
-                calculateVideoAdCost();
-            } catch (error) {
-                console.error("Error creating video ad:", error);
-                showAlert("Error creating video ad.");
-            }
-        }
-        
-        // Create website ad (with balance validation)
-        async function createWebsiteAd() {
-            const websiteUrl = document.getElementById('website-url').value;
-            const duration = parseInt(websiteDurationSelect.value);
-            const visits = parseInt(websiteVisitsInput.value);
-            const paymentMethod = document.querySelector('input[name="website-payment"]:checked').value;
-            
-            if (!websiteUrl || !visits) {
-                return showAlert("Please fill all fields.");
-            }
-            
-            const costPerVisit = appConfig.websiteAdRates[duration] || 20;
-            const totalCost = costPerVisit * visits;
-            
-            // Check if user has enough balance
-            if (paymentMethod === 'adBalance') {
-                const requiredBalance = totalCost * appConfig.coinValue;
-                if (userData.adBalance < requiredBalance) {
-                    return showAlert(`Insufficient balance in your ad wallet. You need ₹${requiredBalance.toFixed(2)} but have ₹${userData.adBalance.toFixed(2)}.`);
-                }
-            } else {
-                if (userData.balance < totalCost) {
-                    return showAlert(`Insufficient coins in your main balance. You need ${totalCost} coins but have ${userData.balance}.`);
-                }
-            }
-            
-            try {
-                const adId = database.ref().child('websiteAds').push().key;
-                
-                const websiteAdData = {
-                    id: adId,
-                    advertiserId: currentUser.uid,
-                    websiteUrl: websiteUrl,
-                    title: "User Website Ad",
-                    reward: costPerVisit,
-                    visitTime: duration,
-                    budgetPerVisit: costPerVisit,
-                    totalVisits: visits,
-                    totalBudget: totalCost,
-                    spentBudget: 0,
-                    visits: 0,
-                    status: "active",
-                    createdAt: Date.now()
-                };
-                
-                await database.ref('websiteAds/' + adId).set(websiteAdData);
-                
-                // Deduct from appropriate balance
-                if (paymentMethod === 'adBalance') {
-                    const newAdBalance = userData.adBalance - (totalCost * appConfig.coinValue);
-                    await database.ref('users/' + currentUser.uid).update({
-                        adBalance: newAdBalance
-                    });
-                    userData.adBalance = newAdBalance;
-                } else {
-                    await updateBalance(-totalCost);
-                }
-                
-                // Record transaction
-                const transactionId = database.ref().child('transactions').push().key;
-                const transactionData = {
-                    id: transactionId,
-                    userId: currentUser.uid,
-                    type: 'campaign',
-                    amount: totalCost,
-                    description: 'Website Ad Campaign',
-                    status: 'completed',
-                    createdAt: Date.now()
-                };
-                
-                await database.ref('transactions/' + transactionId).set(transactionData);
-                
-                updateUI();
-                
-                showAlert("Website ad created successfully!");
-                
-                // Clear form
-                document.getElementById('website-url').value = '';
-                document.getElementById('website-visits').value = '';
-                calculateWebsiteAdCost();
-            } catch (error) {
-                console.error("Error creating website ad:", error);
-                showAlert("Error creating website ad.");
-            }
-        }
-        
-        // Load active campaigns
-        async function loadActiveCampaigns() {
-            const container = document.getElementById('active-campaigns-list');
-            container.innerHTML = '<p class="text-gray-600">Loading campaigns...</p>';
-            
-            try {
-                const videoAdsRef = database.ref('videoAds').orderByChild('advertiserId').equalTo(currentUser.uid);
-                const websiteAdsRef = database.ref('websiteAds').orderByChild('advertiserId').equalTo(currentUser.uid);
-                
-                const [videoSnapshot, websiteSnapshot] = await Promise.all([
-                    videoAdsRef.once('value'),
-                    websiteAdsRef.once('value')
-                ]);
-                
-                container.innerHTML = '';
-                
-                if (!videoSnapshot.exists() && !websiteSnapshot.exists()) {
-                    container.innerHTML = '<p class="text-gray-600">You have no active campaigns.</p>';
-                    return;
-                }
-                
-                if (videoSnapshot.exists()) {
-                    videoSnapshot.forEach(childSnapshot => {
-                        const ad = childSnapshot.val();
-                        const progress = Math.min(100, ((ad.views || 0) / ad.totalViews) * 100);
-                        container.innerHTML += `
-                            <div class="card-bg p-3 rounded-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <h4 class="font-semibold">Video Ad</h4>
-                                    <span class="text-xs px-2 py-1 bg-green-500 text-white rounded-full">${ad.status}</span>
-                                </div>
-                                <p class="text-sm text-gray-600">Views: ${ad.views || 0} / ${ad.totalViews}</p>
-                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
-                                    <div class="bg-primary h-2 rounded-full" style="width: ${progress}%"></div>
-                                </div>
-                                <p class="text-sm text-gray-600">Spent: ${ad.spentBudget || 0} / ${ad.totalBudget} coins</p>
-                            </div>
-                        `;
-                    });
-                }
-                
-                if (websiteSnapshot.exists()) {
-                    websiteSnapshot.forEach(childSnapshot => {
-                        const ad = childSnapshot.val();
-                        const progress = Math.min(100, ((ad.visits || 0) / ad.totalVisits) * 100);
-                        container.innerHTML += `
-                            <div class="card-bg p-3 rounded-lg">
-                                <div class="flex justify-between items-center mb-2">
-                                    <h4 class="font-semibold">Website Ad</h4>
-                                    <span class="text-xs px-2 py-1 bg-green-500 text-white rounded-full">${ad.status}</span>
-                                </div>
-                                <p class="text-sm text-gray-600">Visits: ${ad.visits || 0} / ${ad.totalVisits}</p>
-                                <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
-                                    <div class="bg-primary h-2 rounded-full" style="width: ${progress}%"></div>
-                                </div>
-                                <p class="text-sm text-gray-600">Spent: ${ad.spentBudget || 0} / ${ad.totalBudget} coins</p>
-                            </div>
-                        `;
-                    });
-                }
-            } catch (error) {
-                console.error("Error loading campaigns:", error);
-                container.innerHTML = '<p class="text-warning">Error loading campaigns.</p>';
-            }
-        }
-        
-        // Show ad and complete task
-        async function showAdAndCompleteTask(taskType) {
-            const taskRewards = {
-                'appInstall': 25,
-                'quiz': 30,
-                'survey': 40,
-                'socialMedia': 20,
-                'screenshot': 15,
-                'share': 35,
-                'rating': 25
-            };
-            
-            const reward = taskRewards[taskType] || 20;
-            const today = new Date().toISOString().split('T')[0];
-            
-            // Check if user has already completed this task today
-            if (userData.completedTasks && userData.completedTasks[taskType] === today) {
-                return showAlert(`You have already completed this task today.`);
-            }
-            
-            // Show ad before completing task
-            show_9812037().then(async () => {
-                await updateBalance(reward);
-                
-                // Mark task as completed for today
-                const completedTasks = userData.completedTasks || {};
-                completedTasks[taskType] = today;
-                
-                await database.ref('users/' + currentUser.uid).update({
-                    completedTasks: completedTasks
-                });
-                
-                userData.completedTasks = completedTasks;
-                
-                showAlert(`Congratulations! You earned ${reward} coins.`);
-            }).catch(e => {
-                console.error("Ad error:", e);
-                showAlert('Ad not available. Please try again later.');
-            });
-        }
-        
-        // Update user balance
-        async function updateBalance(amount) {
             if (!currentUser) return;
             
-            const newBalance = (userData.balance || 0) + amount;
-            
             try {
-                await database.ref('users/' + currentUser.uid).update({
-                    balance: newBalance
+                const transactionsRef = database.ref('transactions/' + currentUser.uid).orderByChild('date').limitToLast(20);
+                const snapshot = await transactionsRef.once('value');
+                
+                transactionHistoryList.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    transactionHistoryList.innerHTML = '<p class="text-gray-600 text-center">No transaction history.</p>';
+                    return;
+                }
+                
+                const transactions = [];
+                snapshot.forEach(childSnapshot => {
+                    transactions.push({
+                        id: childSnapshot.key,
+                        ...childSnapshot.val()
+                    });
                 });
                 
-                userData.balance = newBalance;
-                updateUI();
+                // Reverse to show latest first
+                transactions.reverse().forEach(transaction => {
+                    const element = document.createElement('div');
+                    element.className = 'card-bg p-3 rounded-lg';
+                    
+                    const date = new Date(transaction.date).toLocaleDateString();
+                    const amount = transaction.amount;
+                    const isCredit = transaction.type === 'credit';
+                    const sign = isCredit ? '+' : '-';
+                    const colorClass = isCredit ? 'text-green-600' : 'text-red-600';
+                    
+                    element.innerHTML = `
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-semibold">${transaction.description}</p>
+                                <p class="text-sm text-gray-600">${date}</p>
+                            </div>
+                            <span class="font-semibold ${colorClass}">${sign}${Math.abs(amount)} ${isCredit ? 'coins' : (amount < 0 && transaction.description.includes('ad campaign') ? 'coins' : '₹')}</span>
+                        </div>
+                    `;
+                    
+                    transactionHistoryList.appendChild(element);
+                });
             } catch (error) {
-                console.error("Error updating balance:", error);
-                throw error;
+                console.error("Error loading transaction history:", error);
             }
         }
         
-        // Show alert message
-        function showAlert(message) {
-            document.getElementById('alert-message').textContent = message;
-            document.getElementById('custom-alert').classList.remove('hidden');
+        // Load notifications
+        async function loadNotifications() {
+            if (!currentUser) return;
+            
+            try {
+                const notificationsRef = database.ref('notifications/' + currentUser.uid).orderByChild('date').limitToLast(20);
+                const snapshot = await notificationsRef.once('value');
+                
+                const container = document.getElementById('notifications-list');
+                container.innerHTML = '';
+                
+                if (!snapshot.exists()) {
+                    container.innerHTML = '<p class="text-gray-600 text-center">No notifications.</p>';
+                    return;
+                }
+                
+                const notifications = [];
+                snapshot.forEach(childSnapshot => {
+                    notifications.push({
+                        id: childSnapshot.key,
+                        ...childSnapshot.val()
+                    });
+                });
+                
+                // Reverse to show latest first
+                notifications.reverse().forEach(notification => {
+                    const element = document.createElement('div');
+                    element.className = 'card-bg p-3 rounded-lg';
+                    
+                    const date = new Date(notification.date).toLocaleDateString();
+                    
+                    element.innerHTML = `
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="font-semibold">${notification.title}</p>
+                                <p class="text-gray-600">${notification.message}</p>
+                                <p class="text-sm text-gray-500 mt-1">${date}</p>
+                            </div>
+                            ${!notification.read ? '<span class="w-2 h-2 bg-primary rounded-full"></span>' : ''}
+                        </div>
+                    `;
+                    
+                    container.appendChild(element);
+                    
+                    // Mark as read when clicked
+                    element.addEventListener('click', async () => {
+                        if (!notification.read) {
+                            const notifRef = database.ref('notifications/' + currentUser.uid + '/' + notification.id);
+                            await notifRef.update({
+                                read: true
+                            });
+                            
+                            element.querySelector('span').classList.add('hidden');
+                        }
+                    });
+                });
+                
+                // Update last notification check time
+                const userRef = database.ref('users/' + currentUser.uid);
+                await userRef.update({
+                    lastNotificationCheck: Date.now()
+                });
+                
+                userData.lastNotificationCheck = Date.now();
+                notificationDot.style.display = 'none';
+            } catch (error) {
+                console.error("Error loading notifications:", error);
+            }
         }
-        window.showAlert = showAlert;
     </script>
 </body>
 </html>
